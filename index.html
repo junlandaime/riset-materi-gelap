@@ -653,7 +653,7 @@
             <div class="hero-meta">
                 <span class="tag-pill">🎓 Afiliasi: Alumni S1 Astronomi ITB (2017)</span>
                 <span class="tag-pill purple">🔭 Bidang: Dinamika Galaksi & Kosmologi</span>
-                <span class="tag-pill amber">⚡ Server: Localhost Port 8088</span>
+                <span class="tag-pill amber">⚡ 24/7: GitHub Pages &amp; junvostro :8089</span>
                 <span class="tag-pill">🔄 Live Sync via Antigravity</span>
             </div>
         </div>
@@ -669,7 +669,8 @@
         <!-- Navigation Tabs -->
         <div class="tabs-nav">
             <button class="tab-btn active" onclick="switchTab('roadmap')">🗺️ Roadmap Riset</button>
-            <button class="tab-btn" onclick="switchTab('references')">📚 Referensi Fase 1 (Rangkuman & PDF)</button>
+            <button class="tab-btn" onclick="switchTab('devices')">📱 Panduan Tab &amp; HP</button>
+            <button class="tab-btn" onclick="switchTab('references')">📚 Referensi Fase 1 (Rangkuman &amp; PDF)</button>
             <button class="tab-btn" onclick="switchTab('simulator')">📊 Simulasi Kurva Rotasi</button>
             <button class="tab-btn" onclick="switchTab('theory')">📐 Teori & Persamaan Kunci</button>
             <button class="tab-btn" onclick="switchTab('experiments')">🔬 Status Eksperimen & Observasi</button>
@@ -1311,6 +1312,86 @@
                         </p>
                         <a href="https://ui.adsabs.harvard.edu/" target="_blank" style="color: var(--accent-amber); font-size: 0.82rem; text-decoration: none;">🔗 ui.adsabs.harvard.edu</a>
                     </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 7: PANDUAN TAB & HP (24/7 WORKFLOW) -->
+        <div id="tab-devices" class="tab-content">
+            <div class="card" style="margin-bottom: 24px;">
+                <div class="card-header">
+                    <div class="card-title">📱 Rekomendasi Aktivitas per Perangkat (Tetap Jalan Saat Laptop Mati)</div>
+                    <span style="font-size: 0.8rem; color: #34d399; font-weight: 600;">Mode 24/7 Aktif</span>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 18px;">
+                    Saat laptop utama sedang mati, seluruh materi bacaan, paper PDF, simulator interaktif, hingga papan tulis penurunan rumus tetap aktif 24/7 melalui <strong>GitHub Pages</strong> dan server <strong>junvostro</strong>. Berikut pembagian peran yang paling nyaman:
+                </p>
+
+                <div class="grid-2" style="margin-bottom: 0;">
+                    <div style="background: rgba(15, 23, 42, 0.65); padding: 20px; border-radius: 12px; border: 1px solid rgba(56, 189, 248, 0.25);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap;">
+                            <h3 style="color: var(--accent-cyan); font-size: 1.08rem;">📲 Huawei MatePad 11.5 (Keyboard + M-Pencil)</h3>
+                            <span class="tag-pill">Meja Baca &amp; Papan Tulis</span>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">
+                            Layar lebar dan M-Pencil paling ideal untuk membaca literatur panjang sekaligus menurunkan rumus secara manual.
+                        </p>
+                        <ol style="margin-left: 18px; font-size: 0.86rem; color: #e2e8f0; display: flex; flex-direction: column; gap: 8px;">
+                            <li><strong>Bedah 6 Paper PDF Asli:</strong> Buka tab <em>Referensi Fase 1</em> untuk membaca paper Zwicky (1937), Babcock (1939), Rubin &amp; Ford (1970), Ostriker &amp; Peebles (1973), Rubin (1980), dan Clowe (2006).</li>
+                            <li><strong>Oret-oret Penurunan Rumus (M-Pencil):</strong> Buka <a href="http://100.86.230.17:8095/" target="_blank" style="color: var(--accent-cyan);">Huawei Notes Live (:8095)</a> untuk menulis ulang derivasi integral massa dan kurva rotasi langsung dengan M-Pencil (tersimpan otomatis di <code>junvostro</code>).</li>
+                            <li><strong>Uji Eksplorasi Simulator:</strong> Mainkan slider <code>M<sub>disk</sub></code>, <code>M<sub>200</sub></code>, dan konsentrasi <code>c</code> di tab <em>Simulasi Kurva Rotasi</em> untuk membangun intuisi fisis tiap parameter.</li>
+                            <li><strong>Tulis Ringkasan &amp; Pertanyaan Kritis:</strong> Gunakan keyboard fisik MatePad untuk mencatat poin diskusi di <a href="http://100.86.230.17:3002/" target="_blank" style="color: var(--accent-cyan);">JunNotes (:3002)</a> atau <a href="http://100.86.230.17:7000/" target="_blank" style="color: var(--accent-cyan);">Second Brain (:7000)</a>.</li>
+                            <li><strong>(Opsional saat laptop menyala):</strong> Akses JupyterLab WSL laptop dari browser MatePad via Tailscale (<code>http://100.84.67.94:8888</code>) untuk mengetik kode Python pakai keyboard MatePad.</li>
+                        </ol>
+                    </div>
+
+                    <div style="background: rgba(15, 23, 42, 0.65); padding: 20px; border-radius: 12px; border: 1px solid rgba(168, 85, 247, 0.25);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap;">
+                            <h3 style="color: var(--accent-purple); font-size: 1.08rem;">📱 HP iQOO 15R</h3>
+                            <span class="tag-pill purple">Pocket Reader &amp; Quick Capture</span>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">
+                            Cocok untuk mengulang pemahaman saat senggang/perjalanan dan menangkap ide mendadak tanpa membuka laptop.
+                        </p>
+                        <ol style="margin-left: 18px; font-size: 0.86rem; color: #e2e8f0; display: flex; flex-direction: column; gap: 8px;">
+                            <li><strong>Review Cepat Di Mana Saja:</strong> Buka link GitHub Pages ini untuk membaca ulang <em>Roadmap</em> &amp; <em>Rangkuman Fase 1</em> tanpa perlu mengaktifkan Tailscale.</li>
+                            <li><strong>Penyegaran Persamaan &amp; Update Deteksi:</strong> Cek tab <em>Teori &amp; Persamaan Kunci</em> dan <em>Status Eksperimen</em> untuk mengingat ulang batas fisis (&Lambda;CDM vs MOND).</li>
+                            <li><strong>Lihat Kode &amp; Grafik Notebook:</strong> Cek hasil plot dan skrip Python di <a href="https://github.com/junlandaime/riset-materi-gelap/tree/main/notebooks" target="_blank" style="color: var(--accent-purple);">GitHub Notebooks</a> (otomatis dirender rapi di browser HP).</li>
+                            <li><strong>Tangkap Ide Cepat (Quick Capture):</strong> Catat pertanyaan atau topik baru yang muncul tiba-tiba ke <a href="http://100.86.230.17:3002/" target="_blank" style="color: var(--accent-purple);">JunNotes</a> atau <a href="http://100.86.230.17:7000/" target="_blank" style="color: var(--accent-purple);">Second Brain</a> untuk dibahas pada sesi olah data berikutnya.</li>
+                            <li><strong>Pasang di Layar Utama:</strong> Gunakan fitur browser <em>Tambahkan ke Layar Utama (Add to Home Screen)</em> agar portal ini terbuka layaknya aplikasi buku riset.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">🔗 Tautan Akses 24/7 (Aktif Meski Laptop Mati)</div>
+                    <span style="font-size: 0.8rem; color: var(--accent-amber);">Sinkronisasi Otomatis</span>
+                </div>
+                <div class="grid-2" style="margin-bottom: 16px;">
+                    <div style="background: rgba(15, 23, 42, 0.6); padding: 16px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.06);">
+                        <h4 style="color: var(--accent-cyan); margin-bottom: 8px;">🌐 Portal Riset &amp; Paper PDF</h4>
+                        <ul style="margin-left: 18px; font-size: 0.85rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 6px;">
+                            <li><strong>Publik (Tanpa Tailscale):</strong><br><a href="https://junlandaime.github.io/riset-materi-gelap/" target="_blank" style="color: var(--accent-cyan);">https://junlandaime.github.io/riset-materi-gelap/</a></li>
+                            <li><strong>Via Tailscale (junvostro):</strong><br><a href="http://100.86.230.17:8089/" target="_blank" style="color: var(--accent-cyan);">http://100.86.230.17:8089/</a></li>
+                            <li><strong>Via Wi-Fi Rumah (LAN):</strong><br><a href="http://192.168.100.44:8089/" target="_blank" style="color: var(--accent-cyan);">http://192.168.100.44:8089/</a></li>
+                            <li><strong>Notebook Python (.ipynb):</strong><br><a href="https://github.com/junlandaime/riset-materi-gelap/tree/main/notebooks" target="_blank" style="color: var(--accent-cyan);">github.com/junlandaime/riset-materi-gelap/tree/main/notebooks</a></li>
+                        </ul>
+                    </div>
+
+                    <div style="background: rgba(15, 23, 42, 0.6); padding: 16px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.06);">
+                        <h4 style="color: var(--accent-emerald); margin-bottom: 8px;">✍️ Alat Oret-oret &amp; Catatan Pribadi (junvostro)</h4>
+                        <ul style="margin-left: 18px; font-size: 0.85rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 6px;">
+                            <li><strong>Huawei Notes Live (Tailscale):</strong><br><a href="http://100.86.230.17:8095/" target="_blank" style="color: var(--accent-emerald);">http://100.86.230.17:8095/</a></li>
+                            <li><strong>Huawei Notes Live (Wi-Fi Rumah):</strong><br><a href="http://192.168.100.44:8095/" target="_blank" style="color: var(--accent-emerald);">http://192.168.100.44:8095/</a></li>
+                            <li><strong>JunNotes Web (:3002):</strong><br><a href="http://100.86.230.17:3002/" target="_blank" style="color: var(--accent-emerald);">http://100.86.230.17:3002/</a></li>
+                            <li><strong>Second Brain (:7000):</strong><br><a href="http://100.86.230.17:7000/" target="_blank" style="color: var(--accent-emerald);">http://100.86.230.17:7000/</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div style="background: rgba(99, 102, 241, 0.08); border-left: 3px solid var(--border-accent); padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 0.85rem; color: var(--text-muted);">
+                    <strong>Alur Sinkronisasi:</strong> Olah data berat &amp; pembaruan kode dilakukan di Laptop (WSL <code>~/research/astro-lab</code>) lalu <code>git push</code> ke GitHub &rarr; otomatis terbit di <strong>GitHub Pages</strong> dan ditarik otomatis ke <strong>junvostro</strong> tiap 10 menit.
                 </div>
             </div>
         </div>
