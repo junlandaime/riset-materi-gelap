@@ -11,7 +11,20 @@ ENV/
 
 # Jupyter
 .ipynb_checkpoints
+.ipynb_checkpoints/
 */.ipynb_checkpoints/*
+
+# Server & Sync Logs
+server.log
+sync.log
+.last_synced_sha
+
+# Research Large Data
+data/
+*.fits
+*.fit
+*.hdf5
+*.h5
 
 # OS & Temp
 .DS_Store
