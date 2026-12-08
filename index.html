@@ -785,6 +785,172 @@
                 grid-template-columns: 1fr;
                 gap: 14px;
             }
+            .deriv-toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .deriv-btn {
+                width: 100%;
+                justify-content: center;
+                min-height: 40px;
+            }
+            .derivation-summary {
+                padding: 14px;
+                font-size: 0.94rem;
+            }
+            .derivation-body {
+                padding: 0 14px 16px 14px;
+            }
+        }
+
+        /* Derivation Accordions */
+        .deriv-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .deriv-btn-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .deriv-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(99, 102, 241, 0.14);
+            border: 1px solid rgba(99, 102, 241, 0.35);
+            color: #e0e7ff;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .deriv-btn:hover {
+            background: rgba(99, 102, 241, 0.28);
+            border-color: var(--border-accent);
+        }
+
+        .derivation-accordion {
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            margin-bottom: 14px;
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+
+        .derivation-accordion[open] {
+            border-color: rgba(56, 189, 248, 0.4);
+            box-shadow: 0 6px 20px -8px rgba(56, 189, 248, 0.18);
+        }
+
+        .derivation-summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 16px 20px;
+            min-height: 52px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #f8fafc;
+            user-select: none;
+        }
+
+        .derivation-summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .derivation-summary::after {
+            content: "▾";
+            font-size: 1.15rem;
+            color: var(--accent-cyan);
+            transition: transform 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .derivation-accordion[open] > .derivation-summary::after {
+            transform: rotate(180deg);
+        }
+
+        .derivation-title-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .derivation-meta {
+            font-size: 0.76rem;
+            font-weight: 500;
+            color: var(--accent-cyan);
+        }
+
+        .derivation-body {
+            padding: 0 20px 20px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding-top: 16px;
+        }
+
+        .deriv-block {
+            background: rgba(2, 6, 23, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+
+        .deriv-block.highlight {
+            border-left: 3px solid var(--accent-purple);
+        }
+
+        .deriv-block.limit {
+            border-left: 3px solid var(--accent-emerald);
+        }
+
+        .deriv-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent-amber);
+            margin-bottom: 8px;
+        }
+
+        .deriv-block.highlight .deriv-label {
+            color: var(--accent-purple);
+        }
+
+        .deriv-block.limit .deriv-label {
+            color: var(--accent-emerald);
+        }
+
+        .deriv-text {
+            font-size: 0.89rem;
+            color: #cbd5e1;
+            line-height: 1.65;
+        }
+
+        .deriv-step-list {
+            margin-left: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 0.88rem;
+            color: #cbd5e1;
         }
     </style>
 </head>
@@ -844,6 +1010,7 @@
             <button class="tab-btn" onclick="switchTab('references')">📚 Referensi Fase 1 (Rangkuman &amp; PDF)</button>
             <button class="tab-btn" onclick="switchTab('simulator')">📊 Simulasi Kurva Rotasi</button>
             <button class="tab-btn" onclick="switchTab('theory')">📐 Teori & Persamaan Kunci</button>
+            <button class="tab-btn" onclick="switchTab('derivations')">🧮 Penurunan Rumus</button>
             <button class="tab-btn" onclick="switchTab('experiments')">🔬 Status Eksperimen & Observasi</button>
             <button class="tab-btn" onclick="switchTab('notes')">📝 Catatan Sesi & Diskusi</button>
             <button class="tab-btn" onclick="switchTab('data')">📂 Repositori & Data Terbuka</button>
@@ -1387,6 +1554,643 @@
             </div>
         </div>
 
+        <!-- TAB 3B: FULL MATHEMATICAL DERIVATIONS -->
+        <div id="tab-derivations" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">🧮 Penurunan Rumus Lengkap (Dari Prinsip Paling Dasar)</div>
+                    <span style="font-size: 0.8rem; color: var(--accent-cyan); font-weight: 600;">10 Derivasi Fundamental</span>
+                </div>
+
+                <div class="deriv-toolbar">
+                    <p class="deriv-text" style="max-width: 720px; margin: 0;">
+                        Klik salah satu topik di bawah untuk membuka atau menyembunyikan penurunan matematis lengkap beserta rumus dasar, asumsi, dan batas berlakunya.
+                    </p>
+                    <div class="deriv-btn-group">
+                        <button type="button" class="deriv-btn" onclick="toggleAllDerivations(true)">📂 Buka Semua</button>
+                        <button type="button" class="deriv-btn" onclick="toggleAllDerivations(false)">📁 Tutup Semua</button>
+                    </div>
+                </div>
+
+                <!-- 1. Teorema Virial -->
+                <details class="derivation-accordion">
+                    <summary class="derivation-summary">
+                        <div class="derivation-title-wrap">
+                            <span>1. Teorema Virial &amp; Estimasi Massa Gugus Galaksi ($M_{\text{vir}}$)</span>
+                            <span class="derivation-meta">Sumber: Zwicky (1933 / 1937) • Tab Referensi #1 &amp; Tab Teori #1</span>
+                        </div>
+                    </summary>
+                    <div class="derivation-body">
+                        <div class="deriv-block">
+                            <div class="deriv-label">🎯 Rumus Paling Dasar (Titik Awal)</div>
+                            <p class="deriv-text">
+                                Hukum II Newton untuk sistem gravitasi $N$-benda berpasangan ($\vec{F}_i = m_i \ddot{\vec{r}}_i$) dan Momen Inersia skalar terhadap pusat massa $I = \sum_i m_i r_i^2$.
+                            </p>
+                        </div>
+                        <div class="deriv-block highlight">
+                            <div class="deriv-label">⚖️ Asumsi &amp; Kondisi Fisis</div>
+                            <ul class="deriv-step-list">
+                                <li>Sistem terikat secara gravitasi dan berada dalam <strong>kesetimbangan dinamik stasioner</strong> ($\frac{d^2 \langle I \rangle}{dt^2} = 0$, tidak sedang mengembang atau kolaps).</li>
+                                <li>Partikel galaksi bersifat <em>collisionless</em> dan tidak ada gaya eksternal luar gugus (tekanan tepi diabaikan).</li>
+                                <li><strong>Isotropi kecepatan:</strong> dispersi kecepatan sama ke segala arah ($\langle v^2 \rangle = \sigma_x^2 + \sigma_y^2 + \sigma_z^2 = 3\sigma_r^2$).</li>
+                                <li><strong>Profil massa bola homogen</strong> (asumsi awal Zwicky) untuk konstanta bentuk $\frac{3}{5}$.</li>
+                            </ul>
+                        </div>
+                        <div class="deriv-block">
+                            <div class="deriv-label">✏️ Penurunan Step-by-Step</div>
+                            <p class="deriv-text">
+                                Turunkan momen inersia skalar dua kali terhadap waktu:
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                \frac{1}{2}\frac{d^2 I}{dt^2} = \sum_i m_i \dot{\vec{r}}_i^2 + \sum_i m_i \vec{r}_i \cdot \ddot{\vec{r}}_i = 2K + \sum_i \vec{r}_i \cdot \vec{F}_i
+                                $$
+                            </div>
+                            <p class="deriv-text">
+                                Untuk gaya gravitasi Newtonian $\vec{F}_{ij} = -\frac{G m_i m_j (\vec{r}_i - \vec{r}_j)}{|\vec{r}_i - \vec{r}_j|^3}$, suku virial $\sum_i \vec{r}_i \cdot \vec{F}_i$ tereduksi eksak menjadi energi potensial gravitasi total $U = -\sum_{i&lt;j} \frac{G m_i m_j}{r_{ij}}$. Rata-ratakan terhadap waktu pada kondisi stasioner ($\langle \ddot{I} \rangle = 0$):
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                2\langle K \rangle + \langle U \rangle = 0
+                                $$
+                            </div>
+                            <p class="deriv-text">
+                                Substitusikan energi kinetik isotropik $K = \frac{1}{2}M_{\text{vir}}\langle v^2\rangle = \frac{3}{2}M_{\text{vir}}\sigma_r^2$ dan energi potensial bola homogen beradius $R_V$ ($U = -\frac{3}{5}\frac{GM_{\text{vir}}^2}{R_V}$):
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                2\left(\frac{3}{2} M_{\text{vir}} \sigma_r^2\right) - \frac{3}{5}\frac{G M_{\text{vir}}^2}{R_V} = 0 \quad \Longrightarrow \quad M_{\text{vir}} = \frac{5 R_V \sigma_r^2}{G}
+                                $$
+                            </div>
+                            <p class="deriv-text">
+                                <em>Catatan variasi faktor 3 vs 5:</em> Jika energi potensial didefinisikan melalui <strong>radius gravitasi</strong> $R_G$ ($U \equiv -\frac{G M_{\text{vir}}^2}{R_G}$, di mana $R_G = \frac{5}{3}R_V$ untuk bola seragam), persamaannya langsung menjadi rumus pada Tab Teori #1:
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                3 M_{\text{vir}} \sigma_r^2 = \frac{G M_{\text{vir}}^2}{R_G} \quad \Longrightarrow \quad M_{\text{vir}} = \frac{3 \sigma_r^2 R_G}{G}
+                                $$
+                            </div>
+                        </div>
+                        <div class="deriv-block limit">
+                            <div class="deriv-label">💡 Makna Fisis &amp; Batas Berlaku</div>
+                            <p class="deriv-text">
+                                Pada Gugus Coma ($\sigma_r \approx 700\text{ km/s}$), massa dinamik $M_{\text{vir}}$ mencapai ratusan kali lebih besar dibanding massa yang terlihat dari cahaya bintang ($M/L \gg 100\,M_\odot/L_\odot$). Tidak berlaku bila gugus sedang bertumbukan aktif atau jauh dari kesetimbangan virial.
+                            </p>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- 2. Kurva Rotasi, Inklinasi, r^-2 & Pseudo-Isothermal -->
+                <details class="derivation-accordion">
+                    <summary class="derivation-summary">
+                        <div class="derivation-title-wrap">
+                            <span>2. Kurva Rotasi Datar, Profil $\rho \propto r^{-2}$ &amp; Pseudo-Isothermal Halo</span>
+                            <span class="derivation-meta">Sumber: Babcock (1939), Rubin &amp; Ford (1970), van Albada (1985) • Tab Referensi #2/#3 &amp; Notebook 01</span>
+                        </div>
+                    </summary>
+                    <div class="derivation-body">
+                        <div class="deriv-block">
+                            <div class="deriv-label">🎯 Rumus Paling Dasar (Titik Awal)</div>
+                            <p class="deriv-text">
+                                Efek Doppler non-relativistik ($\frac{\Delta \lambda}{\lambda_0} = \frac{v_{\text{los}}}{c}$), Hukum II Newton gerak melingkar ($\frac{mv^2}{r} = F_{\text{grav}}$), dan Teorema Kulit Bola Newton (<em>Shell Theorem</em>).
+                            </p>
+                        </div>
+                        <div class="deriv-block highlight">
+                            <div class="deriv-label">⚖️ Asumsi &amp; Kondisi Fisis</div>
+                            <ul class="deriv-step-list">
+                                <li><strong>Rezim medan ultra-lemah GR:</strong> $\frac{|\Phi|}{c^2} = \frac{GM}{rc^2} \approx 10^{-6} \ll 1$ dan $(v/c)^2 \approx 5\times 10^{-7} \ll 1$, sehingga Relativitas Umum Einstein tereduksi eksak menjadi gravitasi Newtonian ($\nabla^2\Phi = 4\pi G\rho$).</li>
+                                <li>Bintang dan awan gas H I bergerak pada <strong>orbit melingkar stabil</strong> di bidang piringan dengan inklinasi $i$ terhadap pengamat, serta tekanan termal gas diabaikan ($\sigma_{\text{gas}} \sim 8\text{ km/s} \ll v_{\text{rot}}$).</li>
+                                <li>Distribusi massa halo didekati dengan <strong>simetri bola</strong>.</li>
+                            </ul>
+                        </div>
+                        <div class="deriv-block">
+                            <div class="deriv-label">✏️ Penurunan Step-by-Step</div>
+                            <p class="deriv-text">
+                                <strong>Langkah A — Kecepatan Sirkular &amp; Penurunan Keplerian:</strong> Proyeksi kecepatan garis pandang dari spektrum Doppler dikoreksi terhadap kecepatan sistemik $v_{\text{sys}}$, inklinasi $i$, dan sudut azimut $\theta$: $v(r) = \frac{v_{\text{los}} - v_{\text{sys}}}{\sin i \cos\theta}$. Menyamakan gaya sentrifugal dan gravitasi:
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                \frac{m v^2(r)}{r} = \frac{G M(r) m}{r^2} \quad \Longrightarrow \quad v(r) = \sqrt{\frac{G M(r)}{r}}
+                                $$
+                            </div>
+                            <p class="deriv-text">
+                                Bila massa hanya berasal dari bintang di pusat ($r &gt; R_{\text{optik}} \implies M(r) \approx \text{konstan}$), kecepatan wajib meluruh sebagai $v(r) \propto r^{-1/2}$ (Keplerian). Namun observasi menunjukkan $v(r) \approx v_0 = \text{konstan}$, sehingga:
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                M(r) = \frac{v^2 r}{G} \propto r \quad \Longrightarrow \quad \rho(r) = \frac{1}{4\pi r^2}\frac{dM}{dr} = \frac{v_0^2}{4\pi G r^2} \propto r^{-2}
+                                $$
+                            </div>
+                            <p class="deriv-text">
+                                <strong>Langkah B — Menghilangkan Singularitas (Pseudo-Isothermal Halo):</strong> Agar densitas di $r \to 0$ tidak tak hingga, diperkenalkan radius inti $r_c$: $\rho(r) = \frac{\rho_0}{1 + (r/r_c)^2}$. Substitusi $u = r'/r_c$ ke integral massa bola:
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                M_{\text{halo}}(r) = 4\pi \rho_0 r_c^3 \int_0^{r/r_c} \frac{u^2}{1+u^2}\,du = 4\pi \rho_0 r_c^3 \int_0^{r/r_c} \left(1 - \frac{1}{1+u^2}\right) du
+                                $$
+                            </div>
+                            <div class="formula-box">
+                                $$
+                                M_{\text{halo}}(r) = 4\pi \rho_0 r_c^2 \left[ r - r_c \arctan\left(\frac{r}{r_c}\right) \right] \quad \Longrightarrow \quad v_{\text{halo}}(r) = v_\infty \sqrt{1 - \frac{r_c}{r}\arctan\left(\frac{r}{r_c}\right)}
+                                $$
+                            </div>
+                            <p class="deriv-text">
+                                dengan kecepatan asimtotik $v_\infty \equiv \sqrt{4\pi G \rho_0 r_c^2}$.
+                            </p>
+                        </div>
+                        <div class="deriv-block limit">
+                            <div class="deriv-label">💡 Makna Fisis &amp; Batas Berlaku</div>
+                            <p class="deriv-text">
+                                Di NGC 3198, gas H I tetap melaju $\sim 150\text{ km/s}$ hingga $30\text{ kpc}$ (3 kali radius optik), membuktikan massa tak tampak terus bertambah di luar piringan bintang.
+                            </p>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- 3. Ostriker-Peebles -->
+                <details class="derivation-accordion">
+                    <summary class="derivation-summary">
+                        <div class="derivation-title-wrap">
+                            <span>3. Kriteria Stabilitas Piringan Galaksi Ostriker–Peebles ($t \le 0.14$)</span>
+                            <span class="derivation-meta">Sumber: Ostriker &amp; Peebles (1973) • Tab Referensi #4</span>
+                        </div>
+                    </summary>
+                    <div class="derivation-body">
+                        <div class="deriv-block">
+                            <div class="deriv-label">🎯 Rumus Paling Dasar (Titik Awal)</div>
+                            <p class="deriv-text">
+                                Teorema Virial sistem terikat $2K + W = 0$ dengan pemisahan energi kinetik total menjadi rotasi teratur ($T_{\text{rot}}$) dan gerak acak panas ($T_{\text{rand}}$): $K = T_{\text{rot}} + T_{\text{rand}}$.
+                            </p>
+                        </div>
+                        <div class="deriv-block highlight">
+                            <div class="deriv-label">⚖️ Asumsi &amp; Kondisi Fisis</div>
+                            <ul class="deriv-step-list">
+                                <li>Piringan galaksi adalah sistem $N$-benda berotasi dingin (*cold flattened disk*, $T_{\text{rand}} \ll T_{\text{rot}}$).</li>
+                                <li>Simulasi numerik tanpa gangguan luar untuk mode gangguan kuadrupol ($m = 2$, pembentukan batang/<em>bar instability</em>).</li>
+                            </ul>
+                        </div>
+                        <div class="deriv-block">
+                            <div class="deriv-label">✏️ Penurunan Step-by-Step</div>
+                            <p class="deriv-text">
+                                Dari kesetimbangan virial $2(T_{\text{rot}} + T_{\text{rand}}) = |W|$ (karena energi potensial $W &lt; 0$), bagi seluruh persamaan dengan $2|W|$:
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                t \equiv \frac{T_{\text{rot}}}{|W|} = \frac{1}{2} - \frac{T_{\text{rand}}}{|W|}
+                                $$
+                            </div>
+                            <p class="deriv-text">
+                                Untuk piringan bintang yang dingin ($T_{\text{rand}} \to 0$), nilai $t$ mendekati $0.5$. Namun simulasi Ostriker–Peebles (analog teori kestabilan sferoid Maclaurin) menunjukkan bahwa jika $t &gt; 0.14$, mode batang $m=2$ tumbuh eksponensial dalam 1–2 rotasi. Maka syarat stabilitasnya:
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                t \equiv \frac{T_{\text{rot}}}{|W|} \le 0.14 \pm 0.02
+                                $$
+                            </div>
+                            <p class="deriv-text">
+                                Agar $t$ turun dari $\sim 0.45$ menjadi $\le 0.14$ tanpa memperlambat rotasi piringan ($T_{\text{rot}}$ tetap), energi potensial $|W|$ harus diperbesar melalui komponen halo sferis yang tidak ikut berotasi secara kolektif ($|W| \approx |W_{\text{disk}}| + |W_{\text{halo}}|$), sehingga menuntut:
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                \frac{M_{\text{halo}}}{M_{\text{disk}}} \ge 1.0 - 2.5 \quad (\text{di dalam radius optik})
+                                $$
+                            </div>
+                        </div>
+                        <div class="deriv-block limit">
+                            <div class="deriv-label">💡 Makna Fisis &amp; Batas Berlaku</div>
+                            <p class="deriv-text">
+                                Inilah argumen teoretis independen (bukan dari kurva rotasi) mengapa piringan spiral tipis bisa bertahan miliaran tahun tanpa berubah menjadi galaksi batang atau elips kacau.
+                            </p>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- 4. Relasi Tully-Fisher -->
+                <details class="derivation-accordion">
+                    <summary class="derivation-summary">
+                        <div class="derivation-title-wrap">
+                            <span>4. Relasi Tully–Fisher ($L \propto v_{\text{max}}^\alpha$)</span>
+                            <span class="derivation-meta">Sumber: Rubin, Ford &amp; Thonnard (1980) • Tab Referensi #5</span>
+                        </div>
+                    </summary>
+                    <div class="derivation-body">
+                        <div class="deriv-block">
+                            <div class="deriv-label">🎯 Rumus Paling Dasar (Titik Awal)</div>
+                            <p class="deriv-text">
+                                Hukum keseimbangan sentrifugal ($v_{\text{max}}^2 \propto \frac{GM}{R}$), definisi kecerahan permukaan ($\Sigma_L = \frac{L}{\pi R^2}$), dan rasio massa-terhadap-cahaya ($\Upsilon = \frac{M}{L}$).
+                            </p>
+                        </div>
+                        <div class="deriv-block highlight">
+                            <div class="deriv-label">⚖️ Asumsi &amp; Kondisi Fisis</div>
+                            <ul class="deriv-step-list">
+                                <li>Galaksi spiral memenuhi hukum keserupaan struktural (*Freeman Law*): kecerahan permukaan pusat efektif $\Sigma_L$ hampir konstan antar galaksi spiral terang.</li>
+                                <li>Rasio massa-terhadap-cahaya $\Upsilon$ relatif seragam pada pita panjang gelombang pengamatan yang sama.</li>
+                            </ul>
+                        </div>
+                        <div class="deriv-block">
+                            <div class="deriv-label">✏️ Penurunan Step-by-Step</div>
+                            <p class="deriv-text">
+                                Kuadratkan persamaan kecepatan orbit karakteristik $v_{\text{max}}^2 \propto \frac{GM}{R}$, lalu substitusi $M = \Upsilon L$ dan $R \propto \sqrt{L / \Sigma_L}$:
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                v_{\text{max}}^4 \propto \frac{G^2 M^2}{R^2} \propto G^2 (\Upsilon L)^2 \left(\frac{\Sigma_L}{L}\right) = G^2 \Upsilon^2 \Sigma_L L
+                                $$
+                            </div>
+                            <p class="deriv-text">
+                                Karena $\Upsilon$ dan $\Sigma_L$ mendekati konstan untuk sampel galaksi Sc, diperoleh hukum skala:
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                L \propto v_{\text{max}}^\alpha \quad (\alpha \approx 3 - 4)
+                                $$
+                            </div>
+                        </div>
+                        <div class="deriv-block limit">
+                            <div class="deriv-label">💡 Makna Fisis &amp; Batas Berlaku</div>
+                            <p class="deriv-text">
+                                Secara teori murni pangkatnya $\alpha = 4$. Pada pita optik (biru) nilainya $\alpha \approx 3 - 3.5$ karena variasi usia bintang dan debu, sedangkan pada <em>Baryonic Tully–Fisher Relation</em> (memasukkan massa bintang inframerah + gas) kemiringannya mendekati $\alpha \approx 4.0$ secara sangat ketat.
+                            </p>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- 5. Lensa Gravitasi Lemah -->
+                <details class="derivation-accordion">
+                    <summary class="derivation-summary">
+                        <div class="derivation-title-wrap">
+                            <span>5. Lensa Gravitasi Lemah: Konvergensi $\kappa$, Shear $\gamma$, &amp; $\Sigma_{\text{crit}}$</span>
+                            <span class="derivation-meta">Sumber: Bullet Cluster, Clowe et al. (2006) • Tab Referensi #6</span>
+                        </div>
+                    </summary>
+                    <div class="derivation-body">
+                        <div class="deriv-block">
+                            <div class="deriv-label">🎯 Rumus Paling Dasar (Titik Awal)</div>
+                            <p class="deriv-text">
+                                Sudut defleksi cahaya oleh massa titik menurut Relativitas Umum Einstein ($\hat{\alpha} = \frac{4GM}{c^2 b}$) dan geometri segitiga sudut kecil pada ruang lengkung kosmologis.
+                            </p>
+                        </div>
+                        <div class="deriv-block highlight">
+                            <div class="deriv-label">⚖️ Asumsi &amp; Kondisi Fisis</div>
+                            <ul class="deriv-step-list">
+                                <li><strong>Aproksimasi Lensa Tipis (*Thin Lens*):</strong> Ketebalan gugus lensa jauh lebih kecil dibanding jarak diameter sudut pengamat–lensa ($D_d$), pengamat–sumber ($D_s$), dan lensa–sumber ($D_{ds}$).</li>
+                                <li><strong>Medan Lemah &amp; Sudut Kecil:</strong> $|\Phi|/c^2 \ll 1$ dan $\sin\theta \approx \theta$, sehingga defleksi total adalah superposisi linier elemen massa permukaan $\Sigma(\vec{\xi})$.</li>
+                            </ul>
+                        </div>
+                        <div class="deriv-block">
+                            <div class="deriv-label">✏️ Penurunan Step-by-Step</div>
+                            <p class="deriv-text">
+                                Dari geometri sinar antara posisi sumber sejati $\vec{\beta}$ dan posisi citra teramati $\vec{\theta}$, berlaku persamaan lensa $\vec{\beta} = \vec{\theta} - \frac{D_{ds}}{D_s}\hat{\vec{\alpha}}(D_d\vec{\theta}) \equiv \vec{\theta} - \vec{\alpha}(\vec{\theta})$. Defleksi tereduksi $\vec{\alpha}(\vec{\theta})$ merupakan gradien dari potensial lensa 2D $\psi(\vec{\theta})$: $\vec{\alpha} = \nabla_\theta \psi$.
+                            </p>
+                            <p class="deriv-text">
+                                Dengan mengintegralkan defleksi GR elemen massa $\Sigma(\vec{\xi}')\,d^2\xi'$ di bidang lensa dan mengambil divergensi 2D ($\nabla_\theta \cdot \vec{\alpha} = \nabla_\theta^2 \psi$), identitas 2D $\nabla_\xi \cdot \frac{\vec{\xi}-\vec{\xi}'}{|\vec{\xi}-\vec{\xi}'|^2} = 2\pi \delta^{(2)}(\vec{\xi}-\vec{\xi}')$ menghasilkan:
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                \nabla_\theta^2 \psi(\vec{\theta}) = \frac{2\Sigma(\vec{\theta})}{\Sigma_{\text{crit}}} = 2\kappa(\vec{\theta}), \qquad \Sigma_{\text{crit}} \equiv \frac{c^2}{4\pi G}\frac{D_s}{D_d D_{ds}}
+                                $$
+                            </div>
+                            <p class="deriv-text">
+                                Distorsi citra galaksi latar belakang dideskripsikan oleh matriks Jacobian pemetaan $\vec{\theta} \mapsto \vec{\beta}$, yakni $A_{ij} = \frac{\partial \beta_i}{\partial \theta_j} = \delta_{ij} - \partial_i\partial_j \psi$:
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                A = \begin{pmatrix} 1 - \kappa - \gamma_1 &amp; -\gamma_2 \\ -\gamma_2 &amp; 1 - \kappa + \gamma_1 \end{pmatrix}, \qquad \kappa = \frac{1}{2}(\psi_{11} + \psi_{22}), \quad \gamma_1 = \frac{1}{2}(\psi_{11} - \psi_{22}), \quad \gamma_2 = \psi_{12}
+                                $$
+                            </div>
+                            <p class="deriv-text">
+                                Secara ringkas, baik konvergensi $\kappa$ (pembesaran isotropik) maupun <em>shear</em> $\gamma$ (pemanjangan elips galaksi latar) diturunkan dari turunan kedua $\psi$:
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                \kappa(\vec{\theta}) = \frac{\Sigma(\vec{\theta})}{\Sigma_{\text{crit}}}, \qquad |\gamma(\vec{\theta})| \propto |\nabla^2 \psi(\vec{\theta})| \;\; (\text{via transformasi Kaiser–Squires})
+                                $$
+                            </div>
+                        </div>
+                        <div class="deriv-block limit">
+                            <div class="deriv-label">💡 Makna Fisis &amp; Batas Berlaku</div>
+                            <p class="deriv-text">
+                                Berbeda dari kurva rotasi, lensa gravitasi mengukur <strong>seluruh massa total $\Sigma(\vec{\theta})$ tanpa peduli apakah materinya bercahaya atau tidak, maupun apakah gugus berada dalam kesetimbangan virial atau sedang bertumbukan</strong>. Pada Bullet Cluster, peta $\kappa$ terpisah $8\sigma$ dari gas panas sinar-X.
+                            </p>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- 6. Dekomposisi Potensial & Piringan Freeman -->
+                <details class="derivation-accordion">
+                    <summary class="derivation-summary">
+                        <div class="derivation-title-wrap">
+                            <span>6. Dekomposisi Potensial &amp; Piringan Eksponensial Freeman</span>
+                            <span class="derivation-meta">Sumber: Freeman (1970) • Tab Simulator &amp; Tab Catatan</span>
+                        </div>
+                    </summary>
+                    <div class="derivation-body">
+                        <div class="deriv-block">
+                            <div class="deriv-label">🎯 Rumus Paling Dasar (Titik Awal)</div>
+                            <p class="deriv-text">
+                                Persamaan Poisson gravitasi Newtonian ($\nabla^2 \Phi = 4\pi G \rho$), definisi percepatan sentripetal di bidang $z = 0$ ($g_r = \frac{\partial \Phi}{\partial r} = \frac{v_{\text{circ}}^2}{r}$), dan sifat linier operator $\nabla^2$.
+                            </p>
+                        </div>
+                        <div class="deriv-block highlight">
+                            <div class="deriv-label">⚖️ Asumsi &amp; Kondisi Fisis</div>
+                            <ul class="deriv-step-list">
+                                <li>Piringan bintang dianggap sangat tipis secara vertikal ($z \approx 0$) dengan densitas permukaan eksponensial $\Sigma(r) = \Sigma_0 e^{-r/R_d}$ (di mana $M_{\text{disk}} = 2\pi \Sigma_0 R_d^2$).</li>
+                                <li>Simetri sumbu aksial (*axisymmetric*) tanpa lengan spiral masif.</li>
+                            </ul>
+                        </div>
+                        <div class="deriv-block">
+                            <div class="deriv-label">✏️ Penurunan Step-by-Step</div>
+                            <p class="deriv-text">
+                                <strong>Langkah A — Superposisi Kuadrat Kecepatan:</strong> Karena Persamaan Poisson linier, potensial total adalah jumlah $\Phi_{\text{tot}} = \Phi_{\text{disk}} + \Phi_{\text{gas}} + \Phi_{\text{DM}}$. Dari $v_{\text{circ}}^2(r) = r \frac{d\Phi}{dr}$ langsung diperoleh:
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                v_{\text{total}}^2(r) = r\frac{d\Phi_{\text{disk}}}{dr} + r\frac{d\Phi_{\text{gas}}}{dr} + r\frac{d\Phi_{\text{DM}}}{dr} = v_{\text{disk}}^2(r) + v_{\text{gas}}^2(r) + v_{\text{DM}}^2(r)
+                                $$
+                            </div>
+                            <p class="deriv-text">
+                                <strong>Langkah B — Potensial Piringan Tipis Freeman:</strong> Menyelesaikan persamaan Poisson dalam koordinat silinder untuk $\rho(r,z) = \Sigma_0 e^{-r/R_d}\delta(z)$ memakai transformasi Hankel ($J_0(kr)$) menghasilkan potensial $\Phi(r,0) = -\pi G \Sigma_0 r [I_0(y)K_1(y) - I_1(y)K_0(y)]$ dengan $y \equiv \frac{r}{2R_d}$. Menurunkan terhadap $r$ memakai identitas fungsi Bessel termodifikasi ($I_0' = I_1$, $K_0' = -K_1$) memberikan rumus Freeman (1970):
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                v_{\text{disk}}^2(r) = 4\pi G \Sigma_0 R_d y^2 \left[ I_0(y)K_0(y) - I_1(y)K_1(y) \right], \qquad y = \frac{r}{2R_d}
+                                $$
+                            </div>
+                        </div>
+                        <div class="deriv-block limit">
+                            <div class="deriv-label">💡 Makna Fisis &amp; Batas Berlaku</div>
+                            <p class="deriv-text">
+                                Fungsi $y^2[I_0 K_0 - I_1 K_1]$ mencapai nilai maksimum pada $y \approx 1.075$, atau tepat pada radius <strong>$r \approx 2.15 R_d$</strong>, sebelum turun mendekati kurva Keplerian $r^{-1/2}$ di radius besar. Itulah sebabnya piringan bintang murni selalu memuncak lalu turun di luar $\sim 2.2 R_d$.
+                            </p>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- 7. Profil NFW -->
+                <details class="derivation-accordion">
+                    <summary class="derivation-summary">
+                        <div class="derivation-title-wrap">
+                            <span>7. Profil Halo Navarro–Frenk–White ($\rho_{\text{NFW}}$ &amp; $v_{\text{DM}}^2$)</span>
+                            <span class="derivation-meta">Sumber: Navarro, Frenk &amp; White (1996 / 1997) • Tab Teori #2 &amp; Tab Simulator</span>
+                        </div>
+                    </summary>
+                    <div class="derivation-body">
+                        <div class="deriv-block">
+                            <div class="deriv-label">🎯 Rumus Paling Dasar (Titik Awal)</div>
+                            <p class="deriv-text">
+                                Hasil empiris simulasi kosmologi $N$-benda $\Lambda\text{CDM}$ untuk profil kerapatan universal halo virial, digabungkan dengan integral massa bola $M(r) = \int_0^r 4\pi r'^2 \rho(r')\,dr'$ dan $v^2 = \frac{GM(r)}{r}$.
+                            </p>
+                        </div>
+                        <div class="deriv-block highlight">
+                            <div class="deriv-label">⚖️ Asumsi &amp; Kondisi Fisis</div>
+                            <ul class="deriv-step-list">
+                                <li>Materi gelap bersifat dingin (<em>Cold Dark Matter</em>) dan murni nir-tumbukan tanpa umpan balik barionik kuat (<em>baryonic feedback</em>).</li>
+                                <li>Simetri bola dengan dua parameter bebas: densitas karakteristik $\rho_0$ dan radius skala $r_s$.</li>
+                                <li>Batas halo didefinisikan melalui <strong>radius virial $r_{200}$</strong>, yakni radius di mana densitas rata-rata halo sama dengan $200\times$ densitas kritis alam semesta $\rho_{\text{crit}}$, dengan parameter konsentrasi $c \equiv \frac{r_{200}}{r_s}$ dan variabel tak berdimensi $x \equiv \frac{r}{r_{200}}$.</li>
+                            </ul>
+                        </div>
+                        <div class="deriv-block">
+                            <div class="deriv-label">✏️ Penurunan Step-by-Step</div>
+                            <p class="deriv-text">
+                                Mulai dari profil kerapatan NFW (bertransisi dari $\rho \propto r^{-1}$ di pusat ke $\rho \propto r^{-3}$ di tepi luar):
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                \rho_{\text{NFW}}(r) = \frac{\rho_0}{\left(\frac{r}{r_s}\right)\left(1 + \frac{r}{r_s}\right)^2}
+                                $$
+                            </div>
+                            <p class="deriv-text">
+                                Lakukan substitusi $u = r'/r_s$ (sehingga $r/r_s = c x$ dan $dr' = r_s\,du$) ke dalam integral massa bola, lalu uraikan pecahan menjadi $\frac{u}{(1+u)^2} = \frac{1}{1+u} - \frac{1}{(1+u)^2}$:
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                M(r) = 4\pi \rho_0 r_s^3 \int_0^{cx} \left[\frac{1}{1+u} - \frac{1}{(1+u)^2}\right] du = 4\pi \rho_0 r_s^3 \left[\ln(1 + cx) - \frac{cx}{1 + cx}\right]
+                                $$
+                            </div>
+                            <p class="deriv-text">
+                                Evaluasi pada batas virial ($r = r_{200} \iff x = 1$) untuk memperoleh $M_{200} = 4\pi \rho_0 r_s^3 [\ln(1+c) - \frac{c}{1+c}]$, lalu ambil rasio $\frac{M(r)}{M_{200}}$ dan masukkan ke $v_{\text{DM}}^2(r) = \frac{G M(r)}{r} = \frac{G M_{200}}{r_{200}} \frac{1}{x} \frac{M(r)}{M_{200}}$ dengan $v_{200}^2 \equiv \frac{G M_{200}}{r_{200}}$:
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                v_{\text{DM}}^2(r) = v_{200}^2 \frac{1}{x} \frac{\ln(1+cx) - \frac{cx}{1+cx}}{\ln(1+c) - \frac{c}{1+c}}
+                                $$
+                            </div>
+                        </div>
+                        <div class="deriv-block limit">
+                            <div class="deriv-label">💡 Makna Fisis &amp; Batas Berlaku</div>
+                            <p class="deriv-text">
+                                Karena massa NFW hanya tumbuh logaritmik ($\ln r$) dan tidak divergen linier, di radius sangat jauh ($r \gg r_s$) kurva rotasi NFW melandai pelan sebelum akhirnya turun lambat. Tantangan utamanya adalah prediksi <em>cusp</em> ($\rho \propto r^{-1}$ saat $r \to 0$) dibanding observasi galaksi kerdil yang cenderung memiliki <em>core</em> datar.
+                            </p>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- 8. MOND & RAR -->
+                <details class="derivation-accordion">
+                    <summary class="derivation-summary">
+                        <div class="derivation-title-wrap">
+                            <span>8. MOND &amp; Relasi Akselerasi Radial (RAR)</span>
+                            <span class="derivation-meta">Sumber: Milgrom (1983) &amp; McGaugh et al. (2016) • Tab Teori #3 &amp; Roadmap Fase 4</span>
+                        </div>
+                    </summary>
+                    <div class="derivation-body">
+                        <div class="deriv-block">
+                            <div class="deriv-label">🎯 Rumus Paling Dasar (Titik Awal)</div>
+                            <p class="deriv-text">
+                                Postulat Milgrom (1983) yang memodifikasi Hukum II Newton atau Hukum Gravitasi di bawah skala percepatan kritis universal $a_0$: $\mu\left(\frac{g}{a_0}\right)\vec{g} = \vec{g}_{\text{bar}}$, di mana $g_{\text{bar}} = \frac{GM_{\text{bar}}}{r^2}$.
+                            </p>
+                        </div>
+                        <div class="deriv-block highlight">
+                            <div class="deriv-label">⚖️ Asumsi &amp; Kondisi Fisis</div>
+                            <ul class="deriv-step-list">
+                                <li>Tidak ada materi gelap partikel di galaksi; seluruh sumber gravitasi berasal dari massa barionik teramati ($M_{\text{bar}} = M_{\text{bintang}} + M_{\text{gas}}$).</li>
+                                <li>Fungsi interpolasi $\mu(x)$ wajib memenuhi $\mu(x) \to 1$ saat $x \gg 1$ (rezim Newtonian Tata Surya) dan $\mu(x) \to x$ saat $x \ll 1$ (rezim <em>deep-MOND</em>).</li>
+                            </ul>
+                        </div>
+                        <div class="deriv-block">
+                            <div class="deriv-label">✏️ Penurunan Step-by-Step</div>
+                            <p class="deriv-text">
+                                <strong>Langkah A — Rezim Deep-MOND ($g \ll a_0$):</strong> Masukkan $\mu(g/a_0) \approx g/a_0$ ke persamaan Milgrom:
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                \left(\frac{g}{a_0}\right) g = g_{\text{bar}} \quad \Longrightarrow \quad g = \sqrt{a_0 \, g_{\text{bar}}} = \sqrt{\frac{G M_{\text{bar}} a_0}{r^2}} = \frac{\sqrt{G M_{\text{bar}} a_0}}{r}
+                                $$
+                            </div>
+                            <p class="deriv-text">
+                                Samakan dengan percepatan sentripetal $g = \frac{v^2}{r}$:
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                \frac{v^2}{r} = \frac{\sqrt{G M_{\text{bar}} a_0}}{r} \quad \Longrightarrow \quad v_{\text{flat}}^4 = G M_{\text{bar}} a_0 \quad (\text{konstan terhadap } r!)
+                                $$
+                            </div>
+                            <p class="deriv-text">
+                                Hasil ini otomatis menghasilkan kurva rotasi datar sekaligus memprediksi <em>Baryonic Tully–Fisher Relation</em> ($M_{\text{bar}} \propto v_{\text{flat}}^4$).
+                            </p>
+                            <p class="deriv-text">
+                                <strong>Langkah B — Fungsi Interpolasi Empiris RAR (McGaugh et al. 2016):</strong> Dari 153 galaksi SPARC diperoleh bentuk interpolasi:
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                g_{\text{obs}} = \frac{g_{\text{bar}}}{1 - e^{-\sqrt{g_{\text{bar}}/a_0}}}
+                                $$
+                            </div>
+                            <p class="deriv-text">
+                                Cek kedua batas limitnya memakai ekspansi deret Taylor $e^{-\epsilon} \approx 1 - \epsilon$:
+                                <br>• Saat $g_{\text{bar}} \gg a_0$: $e^{-\sqrt{g_{\text{bar}}/a_0}} \to 0 \implies g_{\text{obs}} \approx g_{\text{bar}}$ (Newton kembali pulih).
+                                <br>• Saat $g_{\text{bar}} \ll a_0$: misal $\epsilon = \sqrt{g_{\text{bar}}/a_0} \ll 1$, maka $1 - e^{-\epsilon} \approx \epsilon \implies g_{\text{obs}} \approx \frac{g_{\text{bar}}}{\sqrt{g_{\text{bar}}/a_0}} = \sqrt{a_0 g_{\text{bar}}}$.
+                            </p>
+                            <p class="deriv-text">
+                                Adapun nilai numerik $a_0 \approx 1.2 \times 10^{-10}\text{ m/s}^2$ memiliki koinsidensi numerik dekat skala percepatan kosmologis $c H_0$ (dengan $H_0 \approx 70\text{ km/s/Mpc} \approx 2.27 \times 10^{-18}\text{ s}^{-1}$, $c H_0 \approx 6.8 \times 10^{-10}\text{ m/s}^2 \implies a_0 \sim \frac{c H_0}{6}$):
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                a_0 \approx 1.2 \times 10^{-10}\text{ m/s}^2 \sim \frac{c H_0}{6} \sim \frac{c H_0}{2\pi}
+                                $$
+                            </div>
+                        </div>
+                        <div class="deriv-block limit">
+                            <div class="deriv-label">💡 Makna Fisis &amp; Batas Berlaku</div>
+                            <p class="deriv-text">
+                                Sangat akurat memprediksi kurva rotasi galaksi spiral dari distribusi barion saja, tetapi menghadapi ujian berat pada skala gugus galaksi (Bullet Cluster, rasio puncak ke-3 CMB, serta kecepatan gelombang gravitasi $c_T = c$ dari GW170817).
+                            </p>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- 9. Parameter Kosmologi Planck 2018 -->
+                <details class="derivation-accordion">
+                    <summary class="derivation-summary">
+                        <div class="derivation-title-wrap">
+                            <span>9. Parameter Kosmologi Planck 2018 ($\Omega_b h^2$, $\Omega_c h^2$, &amp; $\Omega_m$)</span>
+                            <span class="derivation-meta">Sumber: Planck Collaboration (2018) • Tab Teori #4 &amp; Roadmap Fase 2</span>
+                        </div>
+                    </summary>
+                    <div class="derivation-body">
+                        <div class="deriv-block">
+                            <div class="deriv-label">🎯 Rumus Paling Dasar (Titik Awal)</div>
+                            <p class="deriv-text">
+                                Persamaan Friedmann I dari metrik FLRW Relativitas Umum Einstein untuk alam semesta homogen &amp; isotropik: $H^2 = \frac{8\pi G}{3}\rho - \frac{k c^2}{a^2} + \frac{\Lambda c^2}{3}$.
+                            </p>
+                        </div>
+                        <div class="deriv-block highlight">
+                            <div class="deriv-label">⚖️ Asumsi &amp; Kondisi Fisis</div>
+                            <ul class="deriv-step-list">
+                                <li>Prinsip Kosmologi: alam semesta homogen dan isotropik pada skala besar (&gt; 100 Mpc), dengan geometri mendekati datar ($k = 0$).</li>
+                                <li>Parameter Hubble saat ini ditulis dalam bentuk tak berdimensi $h \equiv \frac{H_0}{100\text{ km s}^{-1}\text{ Mpc}^{-1}}$ ($h \approx 0.674$ menurut Planck 2018).</li>
+                            </ul>
+                        </div>
+                        <div class="deriv-block">
+                            <div class="deriv-label">✏️ Penurunan Step-by-Step</div>
+                            <p class="deriv-text">
+                                Untuk alam semesta datar ($k=0$) saat ini ($a=1, H=H_0$), total kerapatan energi kritis $\rho_{\text{crit},0}$ didefinisikan oleh:
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                \rho_{\text{crit},0} = \frac{3 H_0^2}{8\pi G} \propto h^2 \quad \Longrightarrow \quad \Omega_i \equiv \frac{\rho_{i,0}}{\rho_{\text{crit},0}}
+                                $$
+                            </div>
+                            <p class="deriv-text">
+                                Karena $\rho_{\text{crit},0} \propto h^2$, hasil kali $\Omega_i h^2 = \frac{8\pi G}{3(100\text{ km/s/Mpc})^2}\rho_{i,0}$ berbanding lurus murni dengan <strong>densitas massa fisik aktual</strong> ($\rho_{i,0}$) tanpa bergantung ketidakpastian nilai $H_0$. Dari rasio puncak akustik ganjil-genap CMB Planck 2018 diperoleh:
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                \Omega_b h^2 = 0.02237 \pm 0.00015, \qquad \Omega_c h^2 = 0.1200 \pm 0.0012
+                                $$
+                            </div>
+                            <p class="deriv-text">
+                                Dengan $h = 0.674$ ($h^2 \approx 0.4543$), kita dapat menghitung fraksi masing-masing terhadap total energi alam semesta maupun terhadap total materi:
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                \Omega_b \approx \frac{0.02237}{0.4543} \approx 0.049, \quad \Omega_c \approx \frac{0.1200}{0.4543} \approx 0.264 \implies \Omega_m \approx \Omega_b + \Omega_c (+ \Omega_\nu) \approx 0.315
+                                $$
+                            </div>
+                            <p class="deriv-text">
+                                Sehingga persentase materi gelap terhadap total materi non-relativistik adalah:
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                \frac{\Omega_c}{\Omega_b + \Omega_c} = \frac{0.1200}{0.02237 + 0.1200} \approx 0.8429 \approx 84.3\%
+                                $$
+                            </div>
+                        </div>
+                        <div class="deriv-block limit">
+                            <div class="deriv-label">💡 Makna Fisis &amp; Batas Berlaku</div>
+                            <p class="deriv-text">
+                                Pengukuran independen BBN (rasio Deuterium/Hidrogen $D/H$) juga menghasilkan $\Omega_b h^2 \approx 0.022$. Konsistensi lintas-zaman antara nukleosintesis menit ke-3 ($D/H$) dan CMB tahun ke-380.000 menjadi pilar terkuat model kosmologi $\Lambda\text{CDM}$.
+                            </p>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- 10. WIMP, Fuzzy DM & Pertumbuhan Struktur -->
+                <details class="derivation-accordion">
+                    <summary class="derivation-summary">
+                        <div class="derivation-title-wrap">
+                            <span>10. Deteksi Langsung WIMP ($\sigma_{\text{SI}}$), Fuzzy DM ($\psi$DM), &amp; Pertumbuhan Struktur ($f\sigma_8$)</span>
+                            <span class="derivation-meta">Sumber: Eksperimen Mutakhir &amp; Kosmologi Modern • Tab Eksperimen &amp; Roadmap Fase 3/5</span>
+                        </div>
+                    </summary>
+                    <div class="derivation-body">
+                        <div class="deriv-block">
+                            <div class="deriv-label">🎯 Rumus Paling Dasar (Titik Awal)</div>
+                            <p class="deriv-text">
+                                Kinematika tumbukan elastis 2-benda ($E_R = \frac{\mu^2 v^2}{m_N}(1-\cos\theta^*)$ dengan massa tereduksi $\mu = \frac{m_\chi m_N}{m_\chi + m_N}$), panjang gelombang de Broglie kuantum ($\lambda_{\text{dB}} = \frac{h}{p}$), serta persamaan fluida Jeans dalam ruang mengembang FLRW.
+                            </p>
+                        </div>
+                        <div class="deriv-block highlight">
+                            <div class="deriv-label">⚖️ Asumsi &amp; Kondisi Fisis</div>
+                            <ul class="deriv-step-list">
+                                <li><strong>Deteksi Langsung:</strong> Kerapatan materi gelap lokal di sekitar Matahari $\rho_0 \approx 0.3\text{ GeV/cm}^3$ dengan kecepatan relatif rata-rata $v \sim 220\text{ km/s}$.</li>
+                                <li><strong>Pertumbuhan Struktur Linier:</strong> Kontras densitas materi $\delta \equiv \frac{\rho - \bar{\rho}}{\bar{\rho}} \ll 1$ pada era dominasi materi.</li>
+                            </ul>
+                        </div>
+                        <div class="deriv-block">
+                            <div class="deriv-label">✏️ Penurunan Step-by-Step</div>
+                            <p class="deriv-text">
+                                <strong>A. Penampang Hamburan WIMP ($\sigma_{\text{SI}}$):</strong> Fluks partikel materi gelap adalah $\Phi_\chi = n_\chi v = \frac{\rho_0}{m_\chi} v$. Jika detektor memiliki $N_T$ inti target, laju peristiwa tumbukan per satuan waktu adalah:
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                R = N_T \Phi_\chi \sigma_{\chi N} = N_T \frac{\rho_0 v}{m_\chi} \sigma_{\chi N} \quad \Longrightarrow \quad \sigma_{\text{SI}} \propto \frac{R_{\text{limit}} \, m_\chi}{N_T \rho_0 v A^2}
+                                $$
+                            </div>
+                            <p class="deriv-text">
+                                Semakin besar massa target $N_T$ (misal 7 ton Xenon di LZ) tanpa ada sinyal berlebih di atas latar belakang, semakin kecil batas atas $\sigma_{\text{SI}}$ yang dapat ditekan ($&lt; 2.5 \times 10^{-48}\text{ cm}^2$).
+                            </p>
+                            <p class="deriv-text">
+                                <strong>B. Skala Kuantum Fuzzy Dark Matter ($\psi$DM):</strong> Untuk partikel skalar ultra-ringan $m \sim 10^{-22}\text{ eV}/c^2$ dengan kecepatan galaksi kerdil $v \sim 10 - 100\text{ km/s}$, panjang gelombang de Broglie-nya mencapai skala astrofisika:
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                \lambda_{\text{dB}} = \frac{h}{m v} \sim 1\text{ kpc} \left(\frac{10^{-22}\text{ eV}}{m c^2}\right)\left(\frac{100\text{ km/s}}{v}\right)
+                                $$
+                            </div>
+                            <p class="deriv-text">
+                                Efek interferensi gelombang kuantum ini menciptakan tekanan kuantum yang mencegah pembentukan <em>cusp</em> tajam di pusat galaksi.
+                            </p>
+                            <p class="deriv-text">
+                                <strong>C. Laju Pertumbuhan Struktur ($f\sigma_8$):</strong> Dari evolusi linier kontras densitas $\delta(t) = D(t)\delta_0$ dalam metrik FLRW ($\ddot{\delta} + 2H\dot{\delta} - 4\pi G \bar{\rho}_m \delta = 0$), didefinisikan laju pertumbuhan logaritmik $f$ dan amplitudo fluktuasi skala $8\,h^{-1}\text{ Mpc}$ ($\sigma_8(z) = \sigma_{8,0}\frac{D(z)}{D(0)}$):
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                f(z) \equiv \frac{d\ln D}{d\ln a} \approx \Omega_m(z)^\gamma \;\; (\gamma_{\text{GR}} \approx 0.55), \qquad f\sigma_8(z) = f(z)\,\sigma_8(z)
+                                $$
+                            </div>
+                        </div>
+                        <div class="deriv-block limit">
+                            <div class="deriv-label">💡 Makna Fisis &amp; Batas Berlaku</div>
+                            <p class="deriv-text">
+                                Mengukur $f\sigma_8(z)$ melalui distorsi ruang pergeseran merah (<em>Redshift-Space Distortions</em>) di survei Euclid dan Rubin/LSST menguji apakah laju penggumpalan materi mengikuti GR ($\gamma \approx 0.55$) atau menyimpang menuju gravitasi modifikasi.
+                            </p>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </div>
+
         <!-- TAB 4: EXPERIMENTS & OBSERVATIONS -->
         <div id="tab-experiments" class="tab-content">
             <div class="card" style="margin-bottom: 20px;">
@@ -1627,6 +2431,12 @@
             if (tabId === 'simulator') {
                 setTimeout(updatePlot, 50);
             }
+        }
+
+        function toggleAllDerivations(openState) {
+            document.querySelectorAll('#tab-derivations .derivation-accordion').forEach(item => {
+                item.open = openState;
+            });
         }
 
         // Galaxy Simulator Engine
