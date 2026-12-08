@@ -822,6 +822,19 @@
             .derivation-body {
                 padding: 0 14px 16px 14px;
             }
+            .deriv-filter-bar {
+                gap: 6px;
+            }
+            .deriv-filter-btn {
+                flex: 1 1 calc(50% - 6px);
+                text-align: center;
+                justify-content: center;
+                min-height: 38px;
+            }
+            .deriv-phase-header {
+                font-size: 0.9rem;
+                padding: 10px 12px;
+            }
         }
 
         /* Derivation Accordions */
@@ -973,6 +986,71 @@
             font-size: 0.88rem;
             color: #cbd5e1;
         }
+
+        .deriv-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .deriv-filter-btn {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            padding: 7px 14px;
+            border-radius: 9999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .deriv-filter-btn:hover {
+            background: rgba(255, 255, 255, 0.09);
+            color: #f8fafc;
+        }
+
+        .deriv-filter-btn.active {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(99, 102, 241, 0.28));
+            border-color: var(--accent-cyan);
+            color: #ffffff;
+        }
+
+        .deriv-phase-group {
+            margin-bottom: 22px;
+        }
+
+        .deriv-phase-group.hidden {
+            display: none;
+        }
+
+        .deriv-phase-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: linear-gradient(90deg, rgba(56, 189, 248, 0.14), rgba(168, 85, 247, 0.08));
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            border-left: 4px solid var(--accent-cyan);
+            border-radius: 10px;
+            padding: 10px 16px;
+            margin-bottom: 12px;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        .deriv-phase-header span.phase-sub {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--accent-cyan);
+        }
     </style>
 </head>
 <body>
@@ -1028,6 +1106,7 @@
         <div class="tabs-nav">
             <button class="tab-btn active" onclick="switchTab('roadmap')">🗺️ Roadmap Riset</button>
             <button class="tab-btn" onclick="switchTab('devices')">📱 Panduan Tab &amp; HP</button>
+            <button class="tab-btn" onclick="switchTab('phase0')">🏛️ Fase 0: Prasejarah</button>
             <button class="tab-btn" onclick="switchTab('references')">📚 Referensi Fase 1 (Rangkuman &amp; PDF)</button>
             <button class="tab-btn" onclick="switchTab('simulator')">📊 Simulasi Kurva Rotasi</button>
             <button class="tab-btn" onclick="switchTab('theory')">📐 Teori & Persamaan Kunci</button>
@@ -1041,8 +1120,24 @@
         <div id="tab-roadmap" class="tab-content active">
             <div class="card">
                 <div class="card-header">
-                    <div class="card-title">🗺️ Roadmap 5 Fase: Rekonstruksi & Riset Mandiri Materi Gelap</div>
-                    <span style="font-size: 0.8rem; color: #34d399; font-weight: 600;">Fase 1 Aktif</span>
+                    <div class="card-title">🗺️ Roadmap Riset (Fase 0 – Fase 5): Rekonstruksi &amp; Napak Tilas Materi Gelap</div>
+                    <span style="font-size: 0.8rem; color: #34d399; font-weight: 600;">Fase 0 &amp; 1 Aktif</span>
+                </div>
+
+                <!-- Phase 0 -->
+                <div class="roadmap-item">
+                    <div class="roadmap-node active"></div>
+                    <div class="roadmap-header">
+                        <div class="roadmap-title">Fase 0: Prasejarah &amp; Fondasi Dinamika Lokal (1844–1932)</div>
+                        <span class="roadmap-badge current">Tersedia di Tab Fase 0</span>
+                    </div>
+                    <p class="roadmap-desc">Jejak awal "menimbang massa tak terlihat" dari anomali orbit Tata Surya hingga kerapatan materi lokal di piringan Bima Sakti—sebelum istilah materi gelap berpindah ke skala gugus galaksi.</p>
+                    <ul class="sub-bullet-list">
+                        <li><strong>1844–1846 (Bessel, Le Verrier &amp; Adams)</strong>: Inferensi massa tak tampak Sirius B dan planet Neptunus murni dari gangguan gravitasi.</li>
+                        <li><strong>1884–1906 (Lord Kelvin &amp; Henri Poincaré)</strong>: Penerapan teori kinetik gas pada bintang Bima Sakti (<em>dark bodies</em>); Poincaré pertama kali menulis istilah <em>matière obscure</em>.</li>
+                        <li><strong>1922–1932 (Kapteyn, Jeans &amp; Jan Oort)</strong>: Persamaan Jeans vertikal dan <strong>Limit Oort</strong> ($\rho_0 \approx 0.092\,M_\odot/\text{pc}^3$) pada gerak bintang tegak lurus bidang Galaksi.</li>
+                        <li><strong>1933–1970 (Konteks Zwicky &amp; Mengapa Sempat Diabaikan)</strong>: Debat ekspansi Hubble vs <em>tired light</em>, kekeliruan awal $H_0 \approx 550$, hingga titik balik 1970-an.</li>
+                    </ul>
                 </div>
 
                 <!-- Phase 1 -->
@@ -1119,6 +1214,205 @@
                         <li><strong>Deteksi Tak Langsung</strong>: Fermi-LAT Galactic Center excess, AMS-02 rasio antiproton/positron.</li>
                         <li><strong>Data Observasi Mutakhir</strong>: JWST (galaksi masif pada $z > 10$), Euclid (pemetaan weak lensing materi gelap), Gaia DR3 (potensial Bima Sakti).</li>
                     </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: FASE 0 PRASEJARAH -->
+        <div id="tab-phase0" class="tab-content">
+            <div class="card" style="margin-bottom: 24px; background: linear-gradient(135deg, rgba(30, 41, 59, 0.78), rgba(15, 23, 42, 0.88)); border-color: rgba(56, 189, 248, 0.35);">
+                <div class="card-header" style="border-bottom-color: rgba(255, 255, 255, 0.1);">
+                    <div>
+                        <div class="card-title">🏛️ Fase 0: Prasejarah Materi Gelap (1844–1932) &amp; Konteks Lahirnya Zwicky (1933/1937)</div>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">
+                            Riset materi gelap tidak dimulai secara tiba-tiba dari Fritz Zwicky, dan Zwicky sama sekali tidak "iseng" membuat kurva di paper 1937-nya. Berikut benang merah sejarahnya.
+                        </p>
+                    </div>
+                    <span class="tag-pill">Prehistory • 1844–1933</span>
+                </div>
+
+                <div class="grid-2" style="margin-bottom: 16px;">
+                    <div style="background: rgba(15, 23, 42, 0.65); padding: 18px; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.22);">
+                        <h3 style="color: var(--accent-cyan); font-size: 1rem; margin-bottom: 8px;">1. Prasejarah Sebelum Zwicky (1844–1932)</h3>
+                        <p class="summary-text" style="margin-bottom: 8px;">
+                            Gagasan <em>"menimbang massa tak terlihat dari tarikan gravitasinya"</em> sudah lahir hampir satu abad sebelum Zwicky:
+                        </p>
+                        <ul style="margin-left: 18px; font-size: 0.85rem; color: #cbd5e1; display: flex; flex-direction: column; gap: 6px;">
+                            <li><strong>Bessel (1844) &amp; Le Verrier–Adams (1846):</strong> Menemukan bintang pendamping redup Sirius B dan planet Neptunus murni dari gangguan gravitasi sebelum objeknya terlihat jelas.</li>
+                            <li><strong>Lord Kelvin (1884/1904) &amp; Henri Poincaré (1906):</strong> Kelvin memodelkan bintang Bima Sakti seperti molekul gas dan menyimpulkan banyak massa berupa <em>dark bodies</em>. Saat mengulas Kelvin pada 1906, Poincaré menulis istilah <strong><em>matière obscure</em></strong> untuk pertama kalinya.</li>
+                            <li><strong>Kapteyn, Jeans (1922) &amp; Jan Oort (1932):</strong> Mengukur gerak vertikal bintang tegak lurus bidang Bima Sakti (<em>Oort limit</em>) dan menemukan kerapatan massa lokal sekitar ~2&times; lebih besar daripada bintang terlihat.</li>
+                        </ul>
+                        <p style="font-size: 0.82rem; color: var(--accent-amber); margin-top: 10px;">
+                            <strong>Pembeda penting:</strong> Kelvin, Poincaré, hingga Oort masih menduga massa tersembunyi itu berupa materi biasa (barionik) yang redup: bintang padam, katai dingin, debu, atau gas.
+                        </p>
+                    </div>
+
+                    <div style="background: rgba(15, 23, 42, 0.65); padding: 18px; border-radius: 10px; border: 1px solid rgba(168, 85, 247, 0.25);">
+                        <h3 style="color: var(--accent-purple); font-size: 1rem; margin-bottom: 8px;">2. Kenapa Zwicky (1933 &amp; 1937) Meneliti Gugus Coma?</h3>
+                        <ul style="margin-left: 18px; font-size: 0.85rem; color: #cbd5e1; display: flex; flex-direction: column; gap: 6px;">
+                            <li><strong>Debat Panas Ekspansi vs <em>Tired Light</em> (1929–1933):</strong> Hubble baru saja mengumumkan ekspansi alam semesta (1929), sedangkan Zwicky skeptis dan mengusulkan <em>tired light</em>. Saat Hubble &amp; Humason (1931) merilis <em>redshift</em> 8 galaksi Gugus Coma dengan selisih kecepatan &gt; 1.500–2.000 km/s, Zwicky (1933) memakai Teorema Virial untuk menguji konsekuensinya.</li>
+                            <li><strong>Kritik Keras di Paper 1937:</strong> Zwicky menolak cara astronom menaksir massa galaksi hanya dari luminositas atau rotasi internal (Bag. I–II), lalu mengusulkan <strong>3 metode fisika fundamental</strong>: Teorema Virial (Bag. III), Lensa Gravitasi (Bag. IV), dan Mekanika Statistika Gugus (Bag. V–VI).</li>
+                            <li><strong>Arti Kurva Gbr. 4 (hlm. 243):</strong> Kurva itu <strong>bukan kurva rotasi galaksi</strong>, melainkan profil kerapatan cacah galaksi ($\log n_r$ vs $r$) untuk membuktikan Gugus Coma mengikuti <strong>bola gas isotermal Emden</strong> (stasioner, sehingga Teorema Virial sahih) sekaligus mengkritik usia alam semesta $10^9$ tahun.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="background: rgba(245, 158, 11, 0.08); border-left: 3px solid var(--accent-amber); padding: 14px 16px; border-radius: 0 8px 8px 0;">
+                    <h4 style="color: var(--accent-amber); font-size: 0.92rem; margin-bottom: 6px;">3. Mengapa Temuan Zwicky Sempat "Diabaikan" Hampir 40 Tahun (1933–1970-an)?</h4>
+                    <ol style="margin-left: 18px; font-size: 0.85rem; color: #e2e8f0; display: flex; flex-direction: column; gap: 4px;">
+                        <li><strong>Konstanta Hubble ($H_0$) era 1930-an keliru ~7–8&times; terlalu besar</strong> ($H_0 \approx 550\text{ km/s/Mpc}$). Karena rasio $M/L \propto H_0$, angka Zwicky ($M/L \sim 400 - 500$) menyusut menjadi $M/L \sim 50 - 70$ pada skala $H_0$ modern.</li>
+                        <li><strong>Skeptisisme kesetimbangan gugus:</strong> Sebagian astronom (seperti Ambartsumian) menduga gugus galaksi mungkin sedang mengembang buyar sehingga Teorema Virial dianggap tidak berlaku.</li>
+                        <li><strong>Belum diketahuinya gas panas sinar-X intragugus:</strong> Baru terdeteksi satelit sinar-X pada 1970-an (meski hanya menyumbang ~15% massa gugus).</li>
+                        <li><strong>Titik Balik 1970-an:</strong> Ketika 3 bukti independen bertemu serentak—kurva rotasi datar optik/H I (Rubin &amp; Ford 1970; Rogstad &amp; Shostak 1972; Bosma 1978; Rubin 1980), stabilitas piringan (Ostriker &amp; Peebles 1973), dan makalah halo raksasa (Einasto et al. 1974; Ostriker, Peebles &amp; Yahil 1974)—barulah paradigma materi gelap meledak menjadi konsensus riset utama.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- LITERATUR FASE 0: 1 -->
+            <div class="paper-card">
+                <div class="paper-top">
+                    <div>
+                        <div class="paper-title">1. On the Variations of the Proper Motions of Procyon and Sirius (1844) &amp; Penemuan Neptunus (1846)</div>
+                        <div class="paper-authors">Friedrich Wilhelm Bessel (1844) • Urbain Le Verrier &amp; John Couch Adams (1846)</div>
+                        <div class="paper-citation">MNRAS Vol. 6, pp. 136–141 (1844) • Bibcode: 1844MNRAS...6..136B</div>
+                    </div>
+                    <span class="roadmap-badge">Fase 0 • Era Tata Surya &amp; Bintang Ganda</span>
+                </div>
+                <div class="paper-summary-section">
+                    <div class="summary-subtitle">Intisari Metodologis</div>
+                    <p class="summary-text">
+                        Bessel mengamati gerak goyangan periodik (<em>wobble</em>) pada posisi bintang Sirius dan Procyon selama puluhan tahun, lalu menyimpulkan adanya benda bermassa besar yang tidak memancarkan cahaya (kelak terkonfirmasi sebagai katai putih redup Sirius B oleh Alvan Clark pada 1862). Dua tahun kemudian, Le Verrier dan Adams memprediksi posisi Planet Neptunus murni dari penyimpangan orbit Uranus berdasarkan Hukum Gravitasi Newton.
+                    </p>
+                    <div class="formula-box">
+                        $$
+                        M_1 + M_2 = \frac{4\pi^2 a^3}{G P^2}, \qquad M_1 a_1 = M_2 a_2
+                        $$
+                    </div>
+                </div>
+                <div class="paper-actions">
+                    <a href="https://ui.adsabs.harvard.edu/abs/1844MNRAS...6..136B" target="_blank" class="btn-link">🌐 NASA ADS Record (Bessel 1844)</a>
+                </div>
+            </div>
+
+            <!-- LITERATUR FASE 0: 2 -->
+            <div class="paper-card">
+                <div class="paper-top">
+                    <div>
+                        <div class="paper-title">2. Baltimore Lectures (1904) &amp; La Voie Lactée et la Théorie des Gaz (1906)</div>
+                        <div class="paper-authors">Lord Kelvin (William Thomson, 1884/1904) &amp; Henri Poincaré (1906)</div>
+                        <div class="paper-citation">Bulletin de la Société Astronomique de France, Vol. 20, pp. 153–165 (1906) • Bibcode: 1906BSAFr..20..153P</div>
+                    </div>
+                    <span class="roadmap-badge">Fase 0 • Istilah Pertama "Matière Obscure"</span>
+                </div>
+                <div class="paper-summary-section">
+                    <div class="summary-subtitle">Intisari Metodologis</div>
+                    <p class="summary-text">
+                        Lord Kelvin memperlakukan bintang-bintang Bima Sakti dalam radius $R \sim 1\text{ kpc}$ sebagai partikel gas ideal yang terikat gravitasi sendiri. Dari dispersi kecepatan bintang, ia mengestimasi total massa gravitasional dalam bola tersebut (~$10^9 M_\odot$) dan berargumen bahwa sebagian besar bintang mungkin merupakan <em>dark bodies</em> (bintang padam). Saat mengomentari perhitungan Kelvin pada tahun 1906, fisikawan Prancis Henri Poincaré memperkenalkan ungkapan <strong><em>matière obscure</em></strong> ("materi gelap").
+                    </p>
+                    <div class="formula-box">
+                        $$
+                        \sigma^2 \sim \frac{G M}{R} \quad \Longrightarrow \quad M_{\text{dinamik}} \sim \frac{5 R \sigma^2}{G}
+                        $$
+                    </div>
+                </div>
+                <div class="paper-actions">
+                    <a href="https://ui.adsabs.harvard.edu/abs/1906BSAFr..20..153P" target="_blank" class="btn-link">🌐 NASA ADS Record (Poincaré 1906)</a>
+                </div>
+            </div>
+
+            <!-- LITERATUR FASE 0: 3 -->
+            <div class="paper-card">
+                <div class="paper-top">
+                    <div>
+                        <div class="paper-title">3. First Attempt at a Theory of the Arrangement and Motion of the Sidereal System (1922) &amp; Motions of Stars in a Kapteyn Universe (1922)</div>
+                        <div class="paper-authors">Jacobus C. Kapteyn (1922) &amp; James Hopwood Jeans (1922)</div>
+                        <div class="paper-citation">ApJ Vol. 55, p. 302 (1922) • MNRAS Vol. 82, pp. 122–132 (1922) • Bibcode: 1922ApJ....55..302K / 1922MNRAS..82..122J</div>
+                    </div>
+                    <span class="roadmap-badge">Fase 0 • Persamaan Jeans Vertikal</span>
+                </div>
+                <div class="paper-summary-section">
+                    <div class="summary-subtitle">Intisari Metodologis</div>
+                    <p class="summary-text">
+                        Kapteyn memodelkan sistem bintang Bima Sakti sebagai sistem berotasi sumbu-simetris dan menghubungkan dispersi kecepatan bintang dengan kerapatan massa lokal—secara eksplisit menyebut perlunya mengestimasi jumlah <em>"dark matter"</em> dari efek gravitasinya. Jeans menurunkan bentuk formal Persamaan Jeans dari Persamaan Boltzmann Nir-Tumbukan untuk memetakan potensial gravitasi bidang Galaksi.
+                    </p>
+                    <div class="formula-box">
+                        $$
+                        \frac{\partial(\nu \sigma_z^2)}{\partial z} = -\nu \frac{\partial \Phi}{\partial z} = \nu K_z(z)
+                        $$
+                    </div>
+                </div>
+                <div class="paper-actions">
+                    <a href="https://ui.adsabs.harvard.edu/abs/1922ApJ....55..302K" target="_blank" class="btn-link">🌐 NASA ADS (Kapteyn 1922)</a>
+                    <a href="https://ui.adsabs.harvard.edu/abs/1922MNRAS..82..122J" target="_blank" class="btn-link">🌐 NASA ADS (Jeans 1922)</a>
+                </div>
+            </div>
+
+            <!-- LITERATUR FASE 0: 4 -->
+            <div class="paper-card">
+                <div class="paper-top">
+                    <div>
+                        <div class="paper-title">4. The Force Exerted by the Stellar System in the Direction Perpendicular to the Galactic Plane and Some Related Problems (1932)</div>
+                        <div class="paper-authors">Jan Hendrik Oort (Leiden Observatory)</div>
+                        <div class="paper-citation">Bulletin of the Astronomical Institutes of the Netherlands (BAN), Vol. 6, p. 249 (1932) • Bibcode: 1932BAN.....6..249O</div>
+                    </div>
+                    <span class="roadmap-badge">Fase 0 • Limit Oort (Disk Bima Sakti)</span>
+                </div>
+                <div class="paper-summary-section">
+                    <div class="summary-subtitle">Intisari Metodologis &amp; Hasil</div>
+                    <p class="summary-text">
+                        Setahun sebelum makalah Zwicky, Jan Oort mengukur percepatan gravitasi vertikal $K_z(z)$ dari distribusi kerapatan bilangan $\nu(z)$ dan kecepatan vertikal $w$ bintang-bintang pelacak di sekitar Matahari. Melalui Persamaan Poisson silinder, ia memperoleh kerapatan massa dinamik lokal di bidang Galaksi sebesar $\rho_0 \approx 0.092\,M_\odot/\text{pc}^3$, sementara kontribusi bintang terlihat saat itu hanya $\sim 0.038 - 0.05\,M_\odot/\text{pc}^3$. Selisih ini melahirkan konsep klasik <strong>Limit Oort</strong> (meski studi Gaia modern menunjukkan sebagian besar selisih lokal tersebut adalah gas antarbintang &amp; bintang katai redup, bukan halo non-barionik).
+                    </p>
+                    <div class="formula-box">
+                        $$
+                        K_z(z) = \frac{\sigma_z^2}{\nu(z)}\frac{d\nu}{dz}, \qquad \frac{\partial K_z}{\partial z} = -4\pi G \rho_{\text{tot}}(z) + 2(B^2 - A^2)
+                        $$
+                    </div>
+                </div>
+                <div class="paper-actions">
+                    <a href="https://ui.adsabs.harvard.edu/abs/1932BAN.....6..249O" target="_blank" class="btn-link">🌐 NASA ADS Record (Oort 1932)</a>
+                </div>
+            </div>
+
+            <!-- LITERATUR FASE 0: 5 -->
+            <div class="paper-card">
+                <div class="paper-top">
+                    <div>
+                        <div class="paper-title">5. Die Rotverschiebung von extragalaktischen Nebeln (Pergeseran Merah Nebula Ekstragalaktik, 1933)</div>
+                        <div class="paper-authors">Fritz Zwicky (California Institute of Technology)</div>
+                        <div class="paper-citation">Helvetica Physica Acta, Vol. 6, pp. 110–127 (1933) • Bibcode: 1933AcHPh...6..110Z</div>
+                    </div>
+                    <span class="roadmap-badge">Jembatan Fase 0 &rarr; Fase 1 • "dunkle Materie"</span>
+                </div>
+                <div class="paper-summary-section">
+                    <div class="summary-subtitle">Intisari Metodologis</div>
+                    <p class="summary-text">
+                        Makalah berbahasa Jerman inilah tempat Zwicky pertama kali menerapkan Teorema Virial pada data kecepatan Hubble &amp; Humason di Gugus Coma. Dengan asumsi dispersi kecepatan $\sim 1000\text{ km/s}$, ia menghitung kerapatan massa rata-rata Gugus Coma mencapai ratusan kali lipat materi bercahaya dan menulis kalimat historis bahwa apabila terbukti nyata, <strong><em>"dunkle Materie"</em></strong> (materi gelap) hadir dalam jumlah yang jauh lebih besar daripada materi bercahaya. Makalah ini kemudian diperluas menjadi paper bahasa Inggris ApJ 1937 (lihat Tab Referensi Fase 1).
+                    </p>
+                </div>
+                <div class="paper-actions">
+                    <a href="https://ui.adsabs.harvard.edu/abs/1933AcHPh...6..110Z" target="_blank" class="btn-link">🌐 NASA ADS Record (Zwicky 1933)</a>
+                </div>
+            </div>
+
+            <!-- LITERATUR FASE 0: 6 -->
+            <div class="paper-card">
+                <div class="paper-top">
+                    <div>
+                        <div class="paper-title">6. History of Dark Matter (Review Komprehensif Sejarah Materi Gelap, 2018)</div>
+                        <div class="paper-authors">Gianfranco Bertone &amp; Dan Hooper</div>
+                        <div class="paper-citation">Reviews of Modern Physics, Vol. 90, 045002 (2018) • arXiv:1605.04909</div>
+                    </div>
+                    <span class="roadmap-badge">Tinjauan Sejarah Modern</span>
+                </div>
+                <div class="paper-summary-section">
+                    <div class="summary-subtitle">Mengapa Wajib Dibaca</div>
+                    <p class="summary-text">
+                        Tinjauan historis paling komprehensif dan tepercaya di astrofisika modern yang menelusuri akar konsep materi gelap secara kronologis mulai dari abad ke-19 (Bessel, Kelvin, Poincaré), era Kapteyn–Jeans–Oort, temuan Zwicky (1933/1937) dan Smith (1936), mengapa isu ini meredup pada 1940–1960-an, hingga revolusi kurva rotasi radio/optik 1970-an dan fisika partikel modern.
+                    </p>
+                </div>
+                <div class="paper-actions">
+                    <a href="https://arxiv.org/abs/1605.04909" target="_blank" class="btn-link">🌐 arXiv:1605.04909 (PDF Gratis)</a>
+                    <a href="https://ui.adsabs.harvard.edu/abs/2018RvMP...90d5002B" target="_blank" class="btn-link">🌐 NASA ADS Record</a>
                 </div>
             </div>
         </div>
@@ -1581,12 +1875,12 @@
             <div class="card">
                 <div class="card-header">
                     <div class="card-title">🧮 Penurunan Rumus Lengkap (Dari Prinsip Paling Dasar)</div>
-                    <span style="font-size: 0.8rem; color: var(--accent-cyan); font-weight: 600;">10 Derivasi Fundamental</span>
+                    <span style="font-size: 0.8rem; color: var(--accent-cyan); font-weight: 600;">13 Derivasi • Terkelompok per Fase</span>
                 </div>
 
                 <div class="deriv-toolbar">
                     <p class="deriv-text" style="max-width: 720px; margin: 0;">
-                        Klik salah satu topik di bawah untuk membuka atau menyembunyikan penurunan matematis lengkap beserta rumus dasar, asumsi, dan batas berlakunya.
+                        Pilih filter fase di bawah atau klik salah satu topik untuk membuka/menyembunyikan penurunan matematis lengkap beserta rumus dasar, asumsi, dan batas berlakunya.
                     </p>
                     <div class="deriv-btn-group">
                         <button type="button" class="deriv-btn" onclick="toggleAllDerivations(true)">📂 Buka Semua</button>
@@ -1594,11 +1888,214 @@
                     </div>
                 </div>
 
+                <div class="deriv-filter-bar" role="group" aria-label="Filter fase penurunan rumus">
+                    <button type="button" class="deriv-filter-btn active" onclick="filterDerivations('all')">Semua Fase (13)</button>
+                    <button type="button" class="deriv-filter-btn" onclick="filterDerivations('0')">Fase 0: Prasejarah (3)</button>
+                    <button type="button" class="deriv-filter-btn" onclick="filterDerivations('1')">Fase 1: Bukti Klasik (5)</button>
+                    <button type="button" class="deriv-filter-btn" onclick="filterDerivations('2')">Fase 2: Halo NFW &amp; Kosmologi (3)</button>
+                    <button type="button" class="deriv-filter-btn" onclick="filterDerivations('3')">Fase 3–5: MOND &amp; Mutakhir (2)</button>
+                </div>
+
+                <!-- ==================== KELOMPOK FASE 0 ==================== -->
+                <div class="deriv-phase-group" data-phase="0">
+                    <div class="deriv-phase-header">
+                        <span>🏛️ Fase 0: Prasejarah &amp; Dinamika Bima Sakti Lokal (1844–1932)</span>
+                        <span class="phase-sub">3 Penurunan Dasar</span>
+                    </div>
+
+                    <!-- 0.1 Bessel & Le Verrier -->
+                    <details class="derivation-accordion">
+                        <summary class="derivation-summary">
+                            <div class="derivation-title-wrap">
+                                <span>0.1 Inferensi Gravitasi 2-Benda &amp; Massa Pendamping Gelap</span>
+                                <span class="derivation-meta">Sumber: Bessel (1844) &amp; Le Verrier–Adams (1846) • Tab Fase 0 #1</span>
+                            </div>
+                        </summary>
+                        <div class="derivation-body">
+                            <div class="deriv-block">
+                                <div class="deriv-label">🎯 Rumus Paling Dasar (Titik Awal)</div>
+                                <p class="deriv-text">
+                                    Hukum II Newton dan Hukum Gravitasi Universal ($\vec{F}_{12} = -\frac{G M_1 M_2}{r^2}\hat{r}$) untuk dua benda bermassa $M_1$ dan $M_2$ yang mengorbit pusat massa bersama.
+                                </p>
+                            </div>
+                            <div class="deriv-block highlight">
+                                <div class="deriv-label">⚖️ Asumsi &amp; Kondisi Fisis</div>
+                                <ul class="deriv-step-list">
+                                    <li>Sistem dua benda terisolasi dari gangguan gravitasi eksternal yang signifikan.</li>
+                                    <li>Pusat massa (barycenter) bergerak lurus beraturan terhadap kerangka inersia: $M_1 \vec{r}_1 + M_2 \vec{r}_2 = \vec{0}$.</li>
+                                </ul>
+                            </div>
+                            <div class="deriv-block">
+                                <div class="deriv-label">✏️ Penurunan Step-by-Step</div>
+                                <p class="deriv-text">
+                                    Dengan menuliskan vektor posisi relatif $\vec{r} = \vec{r}_1 - \vec{r}_2$ dan sifat pusat massa ($r_1 = \frac{M_2}{M_1 + M_2}r$, $r_2 = \frac{M_1}{M_1 + M_2}r$), persamaan gerak masing-masing menyatu menjadi masalah 1-benda dengan jarak setengah sumbu utama relatif $a = a_1 + a_2$:
+                                </p>
+                                <div class="formula-box">
+                                    $$
+                                    M_1 a_1 = M_2 a_2, \qquad \mu \ddot{\vec{r}} = -\frac{G M_1 M_2}{r^2}\hat{r} \;\; \left(\mu \equiv \frac{M_1 M_2}{M_1 + M_2}\right)
+                                    $$
+                                </div>
+                                <p class="deriv-text">
+                                    Menyamakan gaya sentripetal gerak melingkar berperiode $P$ ($\omega = 2\pi / P$) dengan gaya gravitasi ($\mu \omega^2 a = \frac{G M_1 M_2}{a^2}$) langsung menghasilkan Hukum III Kepler bentuk Newton:
+                                </p>
+                                <div class="formula-box">
+                                    $$
+                                    M_1 + M_2 = \frac{4\pi^2 a^3}{G P^2}
+                                    $$
+                                </div>
+                                <p class="deriv-text">
+                                    Apabila hanya benda 1 yang terlihat melalui goyangan posisi astrometrinya (amplitudo sudut $\alpha_1 \propto a_1$) atau kecepatan radial $v_1$, sedangkan benda 2 gelap total, rasio massa ditentukan tanpa perlu melihat benda 2 lewat <strong>fungsi massa</strong> (untuk orbit dengan inklinasi $i$):
+                                </p>
+                                <div class="formula-box">
+                                    $$
+                                    \frac{(M_2 \sin i)^3}{(M_1 + M_2)^2} = \frac{P v_1^3}{2\pi G}
+                                    $$
+                                </div>
+                            </div>
+                            <div class="deriv-block limit">
+                                <div class="deriv-label">💡 Makna Fisis &amp; Batas Berlaku</div>
+                                <p class="deriv-text">
+                                    Metode inilah yang dipakai Bessel (1844) untuk menyimpulkan keberadaan Sirius B sebelum tampak di teleskop, serta menjadi cikal bakal metode astrometri &amp; kecepatan radial modern (termasuk deteksi eksoplanet &amp; lubang hitam bintang).
+                                </p>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- 0.2 Kelvin & Poincare -->
+                    <details class="derivation-accordion">
+                        <summary class="derivation-summary">
+                            <div class="derivation-title-wrap">
+                                <span>0.2 Estimasi Massa Bima Sakti via Teori Kinetik Gas Bintang</span>
+                                <span class="derivation-meta">Sumber: Lord Kelvin (1904) &amp; Henri Poincaré (1906) • Tab Fase 0 #2</span>
+                            </div>
+                        </summary>
+                        <div class="derivation-body">
+                            <div class="deriv-block">
+                                <div class="deriv-label">🎯 Rumus Paling Dasar (Titik Awal)</div>
+                                <p class="deriv-text">
+                                    Analogi Teori Kinetik Gas ideal ($v_{\text{rms}} \sim \sqrt{3k_B T / m}$) yang dipadukan dengan kesetimbangan energi gravitasi bola seragam ($E_K \sim \frac{1}{2}M \langle v^2\rangle$ dan $|U| = \frac{3}{5}\frac{GM^2}{R}$).
+                                </p>
+                            </div>
+                            <div class="deriv-block highlight">
+                                <div class="deriv-label">⚖️ Asumsi &amp; Kondisi Fisis</div>
+                                <ul class="deriv-step-list">
+                                    <li>Gugus bintang lokal dalam radius $R \approx 1\text{ kpc}$ dimodelkan sebagai bola gas gravitasi stasioner bermassa total $M$.</li>
+                                    <li>Kecepatan acak bintang memiliki distribusi isotropik ($\langle v^2 \rangle = 3\sigma^2$) dengan dispersi satu dimensi $\sigma$.</li>
+                                </ul>
+                            </div>
+                            <div class="deriv-block">
+                                <div class="deriv-label">✏️ Penurunan Step-by-Step</div>
+                                <p class="deriv-text">
+                                    Dalam bola beradius $R$ yang berada dalam kesetimbangan termal/virial gravitasi ($2\langle K\rangle \approx |U|$), energi kinetik rata-rata partikel bintang menyeimbangi potensial gravitasi kolektif:
+                                </p>
+                                <div class="formula-box">
+                                    $$
+                                    2\left(\frac{1}{2}M \langle v^2 \rangle\right) = \frac{3}{5}\frac{G M^2}{R} \quad \Longrightarrow \quad 3 M \sigma^2 = \frac{3}{5}\frac{G M^2}{R}
+                                    $$
+                                </div>
+                                <p class="deriv-text">
+                                    Dengan menyederhanakan faktor $3M$, diperoleh estimasi massa gravitasional total di dalam radius $R$:
+                                </p>
+                                <div class="formula-box">
+                                    $$
+                                    M_{\text{dinamik}} \sim \frac{5 R \sigma^2}{G}
+                                    $$
+                                </div>
+                                <p class="deriv-text">
+                                    Untuk skala radius $R \approx 1\text{ kpc} \approx 3.09 \times 10^{19}\text{ m}$ dan kecepatan karakteristik bintang $\sigma \sim 20 - 30\text{ km/s}$, Kelvin menemukan $M_{\text{dinamik}} \sim 10^9\,M_\odot$.
+                                </p>
+                            </div>
+                            <div class="deriv-block limit">
+                                <div class="deriv-label">💡 Makna Fisis &amp; Batas Berlaku</div>
+                                <p class="deriv-text">
+                                    Apabila cacah bintang bercahaya di wilayah tersebut lebih kecil dari $10^9\,M_\odot$, maka sebagian besar massa harus berbentuk benda gelap (<em>dark bodies</em> / <em>matière obscure</em> menurut Poincaré 1906). Catatan: model bola Kelvin mengabaikan bentuk piringan pipih Bima Sakti, yang kemudian diperbaiki oleh Kapteyn, Jeans, dan Oort.
+                                </p>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- 0.3 Jeans Vertikal & Limit Oort -->
+                    <details class="derivation-accordion">
+                        <summary class="derivation-summary">
+                            <div class="derivation-title-wrap">
+                                <span>0.3 Persamaan Jeans Vertikal, Gaya $K_z(z)$, &amp; Limit Oort</span>
+                                <span class="derivation-meta">Sumber: Kapteyn (1922), Jeans (1922), &amp; Oort (1932) • Tab Fase 0 #3 &amp; #4</span>
+                            </div>
+                        </summary>
+                        <div class="derivation-body">
+                            <div class="deriv-block">
+                                <div class="deriv-label">🎯 Rumus Paling Dasar (Titik Awal)</div>
+                                <p class="deriv-text">
+                                    Persamaan Boltzmann Nir-Tumbukan (<em>Collisionless Boltzmann Equation</em>) untuk fungsi distribusi bintang $f(\vec{x}, \vec{v}, t)$ dan Persamaan Poisson gravitasi dalam koordinat silinder $(R, \phi, z)$.
+                                </p>
+                            </div>
+                            <div class="deriv-block highlight">
+                                <div class="deriv-label">⚖️ Asumsi &amp; Kondisi Fisis</div>
+                                <ul class="deriv-step-list">
+                                    <li><strong>Keadaan stasioner &amp; simetri sumbu:</strong> $\frac{\partial f}{\partial t} = 0$ dan $\frac{\partial}{\partial \phi} = 0$.</li>
+                                    <li><strong>Dekoupling gerak vertikal ($z$):</strong> Di dekat bidang tengah piringan ($|z| \ll R$), gerak vertikal bintang bebas dari gerak radial ($\overline{v_R v_z} \approx 0$) dan dispersi kecepatan vertikal $\sigma_z$ mendekati isotermal ($\sigma_z \approx \text{konstan}$).</li>
+                                </ul>
+                            </div>
+                            <div class="deriv-block">
+                                <div class="deriv-label">✏️ Penurunan Step-by-Step</div>
+                                <p class="deriv-text">
+                                    <strong>Langkah A — Menurunkan Persamaan Jeans Vertikal:</strong> Mulai dari Persamaan Boltzmann Nir-Tumbukan:
+                                </p>
+                                <div class="formula-box">
+                                    $$
+                                    \frac{\partial f}{\partial t} + \vec{v}\cdot\nabla f - \nabla\Phi \cdot \frac{\partial f}{\partial \vec{v}} = 0
+                                    $$
+                                </div>
+                                <p class="deriv-text">
+                                    Kalikan dengan komponen kecepatan vertikal $v_z$ lalu integralkan terhadap seluruh ruang kecepatan $d^3\vec{v}$ (dengan definisi kerapatan bilangan $\nu(z) = \int f\,d^3\vec{v}$ dan $\sigma_z^2 = \overline{v_z^2}$). Suku $\overline{v_R v_z}$ hilang pada aproksimasi bidang sejajar ($|z| \ll R$):
+                                </p>
+                                <div class="formula-box">
+                                    $$
+                                    \frac{\partial(\nu \sigma_z^2)}{\partial z} = -\nu \frac{\partial \Phi}{\partial z} \equiv \nu K_z(z) \quad \Longrightarrow \quad K_z(z) = \frac{1}{\nu}\frac{\partial(\nu \sigma_z^2)}{\partial z}
+                                    $$
+                                </div>
+                                <p class="deriv-text">
+                                    Jika $\sigma_z$ konstan (populasi bintang pelacak isotermal), $K_z(z) = \frac{\sigma_z^2}{\nu(z)}\frac{d\nu}{dz}$ dapat diukur langsung dari profil jumlah bintang $\nu(z)$ dan dispersi kecepatannya $\sigma_z$.
+                                </p>
+                                <p class="deriv-text">
+                                    <strong>Langkah B — Persamaan Poisson Silinder &amp; Limit Oort:</strong> Tuliskan Persamaan Poisson $\nabla^2\Phi = 4\pi G \rho_{\text{tot}}$ dalam koordinat silinder $(R, \phi, z)$ dengan suku kurva rotasi melingkar ($v_c^2 / R = \partial\Phi/\partial R$) dan konstanta Oort $A, B$:
+                                </p>
+                                <div class="formula-box">
+                                    $$
+                                    \frac{1}{R}\frac{\partial}{\partial R}\left(R\frac{\partial \Phi}{\partial R}\right) + \frac{\partial^2 \Phi}{\partial z^2} = 4\pi G \rho_{\text{tot}} \quad \Longrightarrow \quad \frac{\partial K_z}{\partial z} = -4\pi G \rho_{\text{tot}}(z) + 2(B^2 - A^2)
+                                    $$
+                                </div>
+                                <p class="deriv-text">
+                                    Untuk kurva rotasi datar lokal ($A + B \approx 0$, sehingga $B^2 - A^2 \approx 0$), mengintegralkan dari $-z$ ke $+z$ memberi densitas permukaan massa total di dalam lempeng $\pm z$:
+                                </p>
+                                <div class="formula-box">
+                                    $$
+                                    \Sigma_{\text{tot}}(|z|) = \int_{-z}^{+z} \rho_{\text{tot}}(z')\,dz' \approx \frac{|K_z(z)|}{2\pi G}
+                                    $$
+                                </div>
+                            </div>
+                            <div class="deriv-block limit">
+                                <div class="deriv-label">💡 Makna Fisis &amp; Batas Berlaku</div>
+                                <p class="deriv-text">
+                                    Oort (1932) memperoleh $\rho_0 \approx 0.092\,M_\odot/\text{pc}^3$, melampaui massa bintang terang saat itu. Meskipun kajian Gaia DR3 modern menunjukkan sebagian besar selisih di bidang tipis piringan adalah gas antarbintang dingin &amp; katai merah redup (bukan halo gelap padat di piringan), <strong>metode Jeans vertikal + Poisson ini tetap menjadi alat utama mengukur kerapatan materi gelap lokal ($\rho_{\text{DM},\odot} \approx 0.3 - 0.4\text{ GeV/cm}^3$)</strong> untuk eksperimen deteksi langsung.
+                                </p>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- ==================== KELOMPOK FASE 1 ==================== -->
+                <div class="deriv-phase-group" data-phase="1">
+                    <div class="deriv-phase-header">
+                        <span>🔭 Fase 1: Bukti Observasi Klasik &amp; Dinamika Galaksi (1933–2006)</span>
+                        <span class="phase-sub">5 Penurunan Fundamental</span>
+                    </div>
+
                 <!-- 1. Teorema Virial -->
                 <details class="derivation-accordion">
                     <summary class="derivation-summary">
                         <div class="derivation-title-wrap">
-                            <span>1. Teorema Virial &amp; Estimasi Massa Gugus Galaksi ($M_{\text{vir}}$)</span>
+                            <span>1.1 Teorema Virial &amp; Estimasi Massa Gugus Galaksi ($M_{\text{vir}}$)</span>
                             <span class="derivation-meta">Sumber: Zwicky (1933 / 1937) • Tab Referensi #1 &amp; Tab Teori #1</span>
                         </div>
                     </summary>
@@ -1666,7 +2163,7 @@
                 <details class="derivation-accordion">
                     <summary class="derivation-summary">
                         <div class="derivation-title-wrap">
-                            <span>2. Kurva Rotasi Datar, Profil $\rho \propto r^{-2}$ &amp; Pseudo-Isothermal Halo</span>
+                            <span>1.2 Kurva Rotasi Datar, Profil $\rho \propto r^{-2}$ &amp; Pseudo-Isothermal Halo</span>
                             <span class="derivation-meta">Sumber: Babcock (1939), Rubin &amp; Ford (1970), van Albada (1985) • Tab Referensi #2/#3 &amp; Notebook 01</span>
                         </div>
                     </summary>
@@ -1733,7 +2230,7 @@
                 <details class="derivation-accordion">
                     <summary class="derivation-summary">
                         <div class="derivation-title-wrap">
-                            <span>3. Kriteria Stabilitas Piringan Galaksi Ostriker–Peebles ($t \le 0.14$)</span>
+                            <span>1.3 Kriteria Stabilitas Piringan Galaksi Ostriker–Peebles ($t \le 0.14$)</span>
                             <span class="derivation-meta">Sumber: Ostriker &amp; Peebles (1973) • Tab Referensi #4</span>
                         </div>
                     </summary>
@@ -1791,7 +2288,7 @@
                 <details class="derivation-accordion">
                     <summary class="derivation-summary">
                         <div class="derivation-title-wrap">
-                            <span>4. Relasi Tully–Fisher ($L \propto v_{\text{max}}^\alpha$)</span>
+                            <span>1.4 Relasi Tully–Fisher ($L \propto v_{\text{max}}^\alpha$)</span>
                             <span class="derivation-meta">Sumber: Rubin, Ford &amp; Thonnard (1980) • Tab Referensi #5</span>
                         </div>
                     </summary>
@@ -1841,7 +2338,7 @@
                 <details class="derivation-accordion">
                     <summary class="derivation-summary">
                         <div class="derivation-title-wrap">
-                            <span>5. Lensa Gravitasi Lemah: Konvergensi $\kappa$, Shear $\gamma$, &amp; $\Sigma_{\text{crit}}$</span>
+                            <span>1.5 Lensa Gravitasi Lemah: Konvergensi $\kappa$, Shear $\gamma$, &amp; $\Sigma_{\text{crit}}$</span>
                             <span class="derivation-meta">Sumber: Bullet Cluster, Clowe et al. (2006) • Tab Referensi #6</span>
                         </div>
                     </summary>
@@ -1897,12 +2394,20 @@
                         </div>
                     </div>
                 </details>
+                </div>
+
+                <!-- ==================== KELOMPOK FASE 2 ==================== -->
+                <div class="deriv-phase-group" data-phase="2">
+                    <div class="deriv-phase-header">
+                        <span>🌌 Fase 2: Dekomposisi Halo NFW &amp; Kosmologi Standar $\Lambda$CDM</span>
+                        <span class="phase-sub">3 Penurunan Fundamental</span>
+                    </div>
 
                 <!-- 6. Dekomposisi Potensial & Piringan Freeman -->
                 <details class="derivation-accordion">
                     <summary class="derivation-summary">
                         <div class="derivation-title-wrap">
-                            <span>6. Dekomposisi Potensial &amp; Piringan Eksponensial Freeman</span>
+                            <span>2.1 Dekomposisi Potensial &amp; Piringan Eksponensial Freeman</span>
                             <span class="derivation-meta">Sumber: Freeman (1970) • Tab Simulator &amp; Tab Catatan</span>
                         </div>
                     </summary>
@@ -1952,7 +2457,7 @@
                 <details class="derivation-accordion">
                     <summary class="derivation-summary">
                         <div class="derivation-title-wrap">
-                            <span>7. Profil Halo Navarro–Frenk–White ($\rho_{\text{NFW}}$ &amp; $v_{\text{DM}}^2$)</span>
+                            <span>2.2 Profil Halo Navarro–Frenk–White ($\rho_{\text{NFW}}$ &amp; $v_{\text{DM}}^2$)</span>
                             <span class="derivation-meta">Sumber: Navarro, Frenk &amp; White (1996 / 1997) • Tab Teori #2 &amp; Tab Simulator</span>
                         </div>
                     </summary>
@@ -2007,11 +2512,85 @@
                     </div>
                 </details>
 
+                <!-- 9. Parameter Kosmologi Planck 2018 (Fase 2) -->
+                <details class="derivation-accordion">
+                    <summary class="derivation-summary">
+                        <div class="derivation-title-wrap">
+                            <span>2.3 Parameter Kosmologi Planck 2018 ($\Omega_b h^2$, $\Omega_c h^2$, &amp; $\Omega_m$)</span>
+                            <span class="derivation-meta">Sumber: Planck Collaboration (2018) • Tab Teori #4 &amp; Roadmap Fase 2</span>
+                        </div>
+                    </summary>
+                    <div class="derivation-body">
+                        <div class="deriv-block">
+                            <div class="deriv-label">🎯 Rumus Paling Dasar (Titik Awal)</div>
+                            <p class="deriv-text">
+                                Persamaan Friedmann I dari metrik FLRW Relativitas Umum Einstein untuk alam semesta homogen &amp; isotropik: $H^2 = \frac{8\pi G}{3}\rho - \frac{k c^2}{a^2} + \frac{\Lambda c^2}{3}$.
+                            </p>
+                        </div>
+                        <div class="deriv-block highlight">
+                            <div class="deriv-label">⚖️ Asumsi &amp; Kondisi Fisis</div>
+                            <ul class="deriv-step-list">
+                                <li>Prinsip Kosmologi: alam semesta homogen dan isotropik pada skala besar (&gt; 100 Mpc), dengan geometri mendekati datar ($k = 0$).</li>
+                                <li>Parameter Hubble saat ini ditulis dalam bentuk tak berdimensi $h \equiv \frac{H_0}{100\text{ km s}^{-1}\text{ Mpc}^{-1}}$ ($h \approx 0.674$ menurut Planck 2018).</li>
+                            </ul>
+                        </div>
+                        <div class="deriv-block">
+                            <div class="deriv-label">✏️ Penurunan Step-by-Step</div>
+                            <p class="deriv-text">
+                                Untuk alam semesta datar ($k=0$) saat ini ($a=1, H=H_0$), total kerapatan energi kritis $\rho_{\text{crit},0}$ didefinisikan oleh:
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                \rho_{\text{crit},0} = \frac{3 H_0^2}{8\pi G} \propto h^2 \quad \Longrightarrow \quad \Omega_i \equiv \frac{\rho_{i,0}}{\rho_{\text{crit},0}}
+                                $$
+                            </div>
+                            <p class="deriv-text">
+                                Karena $\rho_{\text{crit},0} \propto h^2$, hasil kali $\Omega_i h^2 = \frac{8\pi G}{3(100\text{ km/s/Mpc})^2}\rho_{i,0}$ berbanding lurus murni dengan <strong>densitas massa fisik aktual</strong> ($\rho_{i,0}$) tanpa bergantung ketidakpastian nilai $H_0$. Dari rasio puncak akustik ganjil-genap CMB Planck 2018 diperoleh:
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                \Omega_b h^2 = 0.02237 \pm 0.00015, \qquad \Omega_c h^2 = 0.1200 \pm 0.0012
+                                $$
+                            </div>
+                            <p class="deriv-text">
+                                Dengan $h = 0.674$ ($h^2 \approx 0.4543$), kita dapat menghitung fraksi masing-masing terhadap total energi alam semesta maupun terhadap total materi:
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                \Omega_b \approx \frac{0.02237}{0.4543} \approx 0.049, \quad \Omega_c \approx \frac{0.1200}{0.4543} \approx 0.264 \implies \Omega_m \approx \Omega_b + \Omega_c (+ \Omega_\nu) \approx 0.315
+                                $$
+                            </div>
+                            <p class="deriv-text">
+                                Sehingga persentase materi gelap terhadap total materi non-relativistik adalah:
+                            </p>
+                            <div class="formula-box">
+                                $$
+                                \frac{\Omega_c}{\Omega_b + \Omega_c} = \frac{0.1200}{0.02237 + 0.1200} \approx 0.8429 \approx 84.3\%
+                                $$
+                            </div>
+                        </div>
+                        <div class="deriv-block limit">
+                            <div class="deriv-label">💡 Makna Fisis &amp; Batas Berlaku</div>
+                            <p class="deriv-text">
+                                Pengukuran independen BBN (rasio Deuterium/Hidrogen $D/H$) juga menghasilkan $\Omega_b h^2 \approx 0.022$. Konsistensi lintas-zaman antara nukleosintesis menit ke-3 ($D/H$) dan CMB tahun ke-380.000 menjadi pilar terkuat model kosmologi $\Lambda\text{CDM}$.
+                            </p>
+                        </div>
+                    </div>
+                </details>
+                </div>
+
+                <!-- ==================== KELOMPOK FASE 3-5 ==================== -->
+                <div class="deriv-phase-group" data-phase="3">
+                    <div class="deriv-phase-header">
+                        <span>🔬 Fase 3–5: Kandidat Partikel, Gravitasi Modifikasi (MOND), &amp; Eksperimen Mutakhir</span>
+                        <span class="phase-sub">2 Penurunan Fundamental</span>
+                    </div>
+
                 <!-- 8. MOND & RAR -->
                 <details class="derivation-accordion">
                     <summary class="derivation-summary">
                         <div class="derivation-title-wrap">
-                            <span>8. MOND &amp; Relasi Akselerasi Radial (RAR)</span>
+                            <span>3.1 MOND &amp; Relasi Akselerasi Radial (RAR)</span>
                             <span class="derivation-meta">Sumber: Milgrom (1983) &amp; McGaugh et al. (2016) • Tab Teori #3 &amp; Roadmap Fase 4</span>
                         </div>
                     </summary>
@@ -2081,77 +2660,11 @@
                     </div>
                 </details>
 
-                <!-- 9. Parameter Kosmologi Planck 2018 -->
-                <details class="derivation-accordion">
-                    <summary class="derivation-summary">
-                        <div class="derivation-title-wrap">
-                            <span>9. Parameter Kosmologi Planck 2018 ($\Omega_b h^2$, $\Omega_c h^2$, &amp; $\Omega_m$)</span>
-                            <span class="derivation-meta">Sumber: Planck Collaboration (2018) • Tab Teori #4 &amp; Roadmap Fase 2</span>
-                        </div>
-                    </summary>
-                    <div class="derivation-body">
-                        <div class="deriv-block">
-                            <div class="deriv-label">🎯 Rumus Paling Dasar (Titik Awal)</div>
-                            <p class="deriv-text">
-                                Persamaan Friedmann I dari metrik FLRW Relativitas Umum Einstein untuk alam semesta homogen &amp; isotropik: $H^2 = \frac{8\pi G}{3}\rho - \frac{k c^2}{a^2} + \frac{\Lambda c^2}{3}$.
-                            </p>
-                        </div>
-                        <div class="deriv-block highlight">
-                            <div class="deriv-label">⚖️ Asumsi &amp; Kondisi Fisis</div>
-                            <ul class="deriv-step-list">
-                                <li>Prinsip Kosmologi: alam semesta homogen dan isotropik pada skala besar (&gt; 100 Mpc), dengan geometri mendekati datar ($k = 0$).</li>
-                                <li>Parameter Hubble saat ini ditulis dalam bentuk tak berdimensi $h \equiv \frac{H_0}{100\text{ km s}^{-1}\text{ Mpc}^{-1}}$ ($h \approx 0.674$ menurut Planck 2018).</li>
-                            </ul>
-                        </div>
-                        <div class="deriv-block">
-                            <div class="deriv-label">✏️ Penurunan Step-by-Step</div>
-                            <p class="deriv-text">
-                                Untuk alam semesta datar ($k=0$) saat ini ($a=1, H=H_0$), total kerapatan energi kritis $\rho_{\text{crit},0}$ didefinisikan oleh:
-                            </p>
-                            <div class="formula-box">
-                                $$
-                                \rho_{\text{crit},0} = \frac{3 H_0^2}{8\pi G} \propto h^2 \quad \Longrightarrow \quad \Omega_i \equiv \frac{\rho_{i,0}}{\rho_{\text{crit},0}}
-                                $$
-                            </div>
-                            <p class="deriv-text">
-                                Karena $\rho_{\text{crit},0} \propto h^2$, hasil kali $\Omega_i h^2 = \frac{8\pi G}{3(100\text{ km/s/Mpc})^2}\rho_{i,0}$ berbanding lurus murni dengan <strong>densitas massa fisik aktual</strong> ($\rho_{i,0}$) tanpa bergantung ketidakpastian nilai $H_0$. Dari rasio puncak akustik ganjil-genap CMB Planck 2018 diperoleh:
-                            </p>
-                            <div class="formula-box">
-                                $$
-                                \Omega_b h^2 = 0.02237 \pm 0.00015, \qquad \Omega_c h^2 = 0.1200 \pm 0.0012
-                                $$
-                            </div>
-                            <p class="deriv-text">
-                                Dengan $h = 0.674$ ($h^2 \approx 0.4543$), kita dapat menghitung fraksi masing-masing terhadap total energi alam semesta maupun terhadap total materi:
-                            </p>
-                            <div class="formula-box">
-                                $$
-                                \Omega_b \approx \frac{0.02237}{0.4543} \approx 0.049, \quad \Omega_c \approx \frac{0.1200}{0.4543} \approx 0.264 \implies \Omega_m \approx \Omega_b + \Omega_c (+ \Omega_\nu) \approx 0.315
-                                $$
-                            </div>
-                            <p class="deriv-text">
-                                Sehingga persentase materi gelap terhadap total materi non-relativistik adalah:
-                            </p>
-                            <div class="formula-box">
-                                $$
-                                \frac{\Omega_c}{\Omega_b + \Omega_c} = \frac{0.1200}{0.02237 + 0.1200} \approx 0.8429 \approx 84.3\%
-                                $$
-                            </div>
-                        </div>
-                        <div class="deriv-block limit">
-                            <div class="deriv-label">💡 Makna Fisis &amp; Batas Berlaku</div>
-                            <p class="deriv-text">
-                                Pengukuran independen BBN (rasio Deuterium/Hidrogen $D/H$) juga menghasilkan $\Omega_b h^2 \approx 0.022$. Konsistensi lintas-zaman antara nukleosintesis menit ke-3 ($D/H$) dan CMB tahun ke-380.000 menjadi pilar terkuat model kosmologi $\Lambda\text{CDM}$.
-                            </p>
-                        </div>
-                    </div>
-                </details>
-
                 <!-- 10. WIMP, Fuzzy DM & Pertumbuhan Struktur -->
                 <details class="derivation-accordion">
                     <summary class="derivation-summary">
                         <div class="derivation-title-wrap">
-                            <span>10. Deteksi Langsung WIMP ($\sigma_{\text{SI}}$), Fuzzy DM ($\psi$DM), &amp; Pertumbuhan Struktur ($f\sigma_8$)</span>
+                            <span>3.2 Deteksi Langsung WIMP ($\sigma_{\text{SI}}$), Fuzzy DM ($\psi$DM), &amp; Pertumbuhan Struktur ($f\sigma_8$)</span>
                             <span class="derivation-meta">Sumber: Eksperimen Mutakhir &amp; Kosmologi Modern • Tab Eksperimen &amp; Roadmap Fase 3/5</span>
                         </div>
                     </summary>
@@ -2210,6 +2723,7 @@
                         </div>
                     </div>
                 </details>
+                </div>
             </div>
         </div>
 
@@ -2456,8 +2970,25 @@
         }
 
         function toggleAllDerivations(openState) {
-            document.querySelectorAll('#tab-derivations .derivation-accordion').forEach(item => {
+            document.querySelectorAll('#tab-derivations .deriv-phase-group:not(.hidden) .derivation-accordion').forEach(item => {
                 item.open = openState;
+            });
+        }
+
+        function filterDerivations(phase) {
+            document.querySelectorAll('#tab-derivations .deriv-filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            const activeBtn = document.querySelector(`#tab-derivations .deriv-filter-btn[onclick*="'${phase}'"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+            }
+            document.querySelectorAll('#tab-derivations .deriv-phase-group').forEach(group => {
+                if (phase === 'all' || group.dataset.phase === phase) {
+                    group.classList.remove('hidden');
+                } else {
+                    group.classList.add('hidden');
+                }
             });
         }
 
