@@ -622,6 +622,27 @@
             box-shadow: 0 0 14px rgba(16, 185, 129, 0.3);
         }
 
+        .btn-pdf-id {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(99, 102, 241, 0.25));
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            color: #7dd3fc;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-pdf-id:hover {
+            background: rgba(56, 189, 248, 0.32);
+            color: #ffffff;
+            box-shadow: 0 0 14px rgba(56, 189, 248, 0.3);
+        }
+
         .btn-link {
             display: inline-flex;
             align-items: center;
@@ -770,7 +791,7 @@
             .paper-actions {
                 flex-direction: column;
             }
-            .btn-pdf, .btn-link {
+            .btn-pdf, .btn-pdf-id, .btn-link {
                 width: 100%;
                 justify-content: center;
                 min-height: 42px;
@@ -1162,6 +1183,7 @@
 
                 <div class="paper-actions">
                     <a href="referensi/fase-1/zwicky_1937_coma_cluster.pdf" target="_blank" class="btn-pdf">📥 Buka PDF Asli (1.4 MB)</a>
+                    <a href="referensi/fase-1/zwicky_1937_coma_cluster_id.pdf" target="_blank" class="btn-pdf-id">🇮🇩 Buka PDF Terjemahan (ID • 0.6 MB)</a>
                     <a href="https://ui.adsabs.harvard.edu/abs/1937ApJ....86..217Z" target="_blank" class="btn-link">🌐 NASA ADS Record</a>
                 </div>
             </div>
