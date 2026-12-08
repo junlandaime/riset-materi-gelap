@@ -4,9 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portal Riset Mandiri: Dinamika Materi Gelap & Kosmologi</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="alternate icon" type="image/x-icon" href="/favicon.ico">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
     <style>
         :root {
             --bg-deep: #070913;
@@ -30,10 +33,10 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
         }
 
         body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             background-color: var(--bg-deep);
             background-image: 
                 radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.12) 0%, transparent 40%),
@@ -336,10 +339,20 @@
             border-radius: 8px;
             padding: 14px 18px;
             margin: 12px 0;
-            font-family: "Courier New", Courier, monospace;
-            font-size: 0.92rem;
+            font-size: 1rem;
+            text-align: center;
             color: #38bdf8;
             overflow-x: auto;
+        }
+
+        .formula-box .katex-display {
+            margin: 0.25rem 0;
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+
+        .katex {
+            font-size: 1.04em;
         }
 
         /* Interactive Simulator Canvas */
@@ -728,7 +741,7 @@
                     <ul class="sub-bullet-list">
                         <li><strong>Cold Dark Matter (CDM)</strong>: WIMP (Weakly Interacting Massive Particle), Neutralino (SUSY), Primordial Black Holes (PBH).</li>
                         <li><strong>Wave / Fuzzy Dark Matter ($\psi$DM)</strong>: Axion / Axion-Like Particles (ALPs) ultraringan ($m \sim 10^{-22}\,\text{eV}$).</li>
-                        <li><strong>Tantangan Skala Kecil CDM</strong>: Masalah *Cusp-vs-Core*, *Missing Satellites Problem*, dan *Too-Big-to-Fail*.</li>
+                        <li><strong>Tantangan Skala Kecil CDM</strong>: Masalah <em>Cusp-vs-Core</em>, <em>Missing Satellites Problem</em>, dan <em>Too-Big-to-Fail</em>.</li>
                     </ul>
                 </div>
 
@@ -806,15 +819,19 @@
                         Dengan mengasumsikan Gugus Coma berada dalam kesetimbangan mekanis stasioner, berlaku Teorema Virial Clausius $2\langle K \rangle + \langle U \rangle = 0$. Energi kinetik total dihitung dari dispersi kecepatan radial garis pandang $\sigma_r$ dengan asumsi distribusi isotropik $\langle v^2 \rangle = 3\sigma_r^2$:
                     </p>
                     <div class="formula-box">
+                        $$
                         K = \frac{1}{2} M_{\text{vir}} \langle v^2 \rangle = \frac{3}{2} M_{\text{vir}} \sigma_r^2, \qquad U = -\frac{3}{5} \frac{G M_{\text{vir}}^2}{R_V}
+                        $$
                     </div>
                     <div class="formula-box">
+                        $$
                         \Longrightarrow M_{\text{vir}} = \frac{5 R_V \sigma_r^2}{G}
+                        $$
                     </div>
 
                     <div class="summary-subtitle">Hasil Temuan & Implikasi Astrofisika</div>
                     <p class="summary-text">
-                        Dispersi kecepatan radial teramati luar biasa tinggi: $\sigma_r \approx 700\text{ km/s}$. Massa total yang dibutuhkan untuk menahan gugus agar tidak buyar adalah $M_{\text{vir}} \sim 4.5 \times 10^{13} M_\odot$. Rasio massa-ke-cahaya ($M/L$) menghasilkan angka mengejutkan: <strong>$\approx 500\, M_\odot/L_\odot$</strong>. Karena materi bintang biasa di Bima Sakti hanya memiliki $M/L \sim 1 - 3$, Zwicky menyimpulkan bahwa <strong>materi gelap (*dunkle Materie*)</strong> mendominasi sebagian besar alam semesta dalam jumlah yang jauh melampaui materi yang memancarkan cahaya.
+                        Dispersi kecepatan radial teramati luar biasa tinggi: $\sigma_r \approx 700\text{ km/s}$. Massa total yang dibutuhkan untuk menahan gugus agar tidak buyar adalah $M_{\text{vir}} \sim 4.5 \times 10^{13} M_\odot$. Rasio massa-ke-cahaya ($M/L$) menghasilkan angka mengejutkan: <strong>$\approx 500\, M_\odot/L_\odot$</strong>. Karena materi bintang biasa di Bima Sakti hanya memiliki $M/L \sim 1 - 3$, Zwicky menyimpulkan bahwa <strong>materi gelap (<em>dunkle Materie</em>)</strong> mendominasi sebagian besar alam semesta dalam jumlah yang jauh melampaui materi yang memancarkan cahaya.
                     </p>
                 </div>
 
@@ -838,17 +855,17 @@
                 <div class="paper-summary-section">
                     <div class="summary-subtitle">Latar Belakang & Motivasi Observasi</div>
                     <p class="summary-text">
-                        Karya disertasi doktoral Horace Babcock yang menjadi investigasi spektroskopi resolusi tinggi pertama untuk memetakan kurva rotasi galaksi spiral terdekat, M31 (Andromeda), menggunakan spektrograf celah panjang (*long-slit spectrograph*) di Lick Observatory.
+                        Karya disertasi doktoral Horace Babcock yang menjadi investigasi spektroskopi resolusi tinggi pertama untuk memetakan kurva rotasi galaksi spiral terdekat, M31 (Andromeda), menggunakan spektrograf celah panjang (<em>long-slit spectrograph</em>) di Lick Observatory.
                     </p>
 
                     <div class="summary-subtitle">Metodologi & Data Observasi</div>
                     <p class="summary-text">
-                        Babcock mengukur pergeseran Doppler garis absorpsi bintang dan emisi gas di sepanjang sumbu utama (*major axis*) M31 hingga radius sudut $r \approx 100'$ busur (sekitar $20\text{ kpc}$ dari inti galaksi). Ia memodelkan piringan galaksi sebagai superposisi sferoid homogen konsentris dan menghitung medan gravitasi radial.
+                        Babcock mengukur pergeseran Doppler garis absorpsi bintang dan emisi gas di sepanjang sumbu utama (<em>major axis</em>) M31 hingga radius sudut $r \approx 100'$ busur (sekitar $20\text{ kpc}$ dari inti galaksi). Ia memodelkan piringan galaksi sebagai superposisi sferoid homogen konsentris dan menghitung medan gravitasi radial.
                     </p>
 
                     <div class="summary-subtitle">Hasil Temuan & Implikasi Astrofisika</div>
                     <p class="summary-text">
-                        Babcock menemukan bahwa pada radius luar ($r > 30'$), kecepatan melingkar galaksi Andromeda tidak turun melainkan tetap tinggi di kisaran $200 - 250\text{ km/s}$. Rasio $M/L$ terakumulasi meningkat drastis dari $\approx 10$ di wilayah pusat hingga mencapai $\approx 62$ di radius luar. Babcock secara eksplisit mencatat bahwa galaksi Andromeda harus memiliki sejumlah besar massa non-berpijar (*dark matter*) di bagian luar, atau terdapat absorpsi debu yang luar biasa tebal yang menyembunyikan cahaya bintang di piringan luar.
+                        Babcock menemukan bahwa pada radius luar ($r > 30'$), kecepatan melingkar galaksi Andromeda tidak turun melainkan tetap tinggi di kisaran $200 - 250\text{ km/s}$. Rasio $M/L$ terakumulasi meningkat drastis dari $\approx 10$ di wilayah pusat hingga mencapai $\approx 62$ di radius luar. Babcock secara eksplisit mencatat bahwa galaksi Andromeda harus memiliki sejumlah besar massa non-berpijar (<em>dark matter</em>) di bagian luar, atau terdapat absorpsi debu yang luar biasa tebal yang menyembunyikan cahaya bintang di piringan luar.
                     </p>
                 </div>
 
@@ -872,7 +889,7 @@
                 <div class="paper-summary-section">
                     <div class="summary-subtitle">Latar Belakang & Lompatan Teknologi</div>
                     <p class="summary-text">
-                        Sebelum 1970, pengukuran spektroskopi piringan luar terhambat oleh kelemahan intensitas cahaya bintang. Rubin dan Ford memanfaatkan instrumen mutakhir *Carnegie Image Tube Spectrograph* pada teleskop 84-inci Kitt Peak (KPNO), memungkinkan perolehan spektrum garis emisi optik terang ([O II], H$\beta$, [O III], H$\alpha$) dari 67 wilayah H II diskrit di M31 dari radius $3\text{ kpc}$ hingga $24\text{ kpc}$.
+                        Sebelum 1970, pengukuran spektroskopi piringan luar terhambat oleh kelemahan intensitas cahaya bintang. Rubin dan Ford memanfaatkan instrumen mutakhir <em>Carnegie Image Tube Spectrograph</em> pada teleskop 84-inci Kitt Peak (KPNO), memungkinkan perolehan spektrum garis emisi optik terang ([O II], H$\beta$, [O III], H$\alpha$) dari 67 wilayah H II diskrit di M31 dari radius $3\text{ kpc}$ hingga $24\text{ kpc}$.
                     </p>
 
                     <div class="summary-subtitle">Metodologi & Hasil Observasi</div>
@@ -880,7 +897,9 @@
                         Kecepatan radial wilayah H II dikoreksi terhadap inklinasi galaksi ($i = 77^\circ$) dan sudut posisi untuk menghasilkan kurva rotasi sirkular sejati $v(r)$. Di luar $r \approx 4\text{ kpc}$, kecepatan rotasi tetap mendatar pada kisaran $270\text{ km/s}$ tanpa ada penurunan Keplerian $r^{-1/2}$.
                     </p>
                     <div class="formula-box">
+                        $$
                         M(r) = \frac{v^2 r}{G} \propto r \quad \Longrightarrow \quad \rho(r) = \frac{1}{4\pi r^2} \frac{dM}{dr} \propto r^{-2}
+                        $$
                     </div>
 
                     <div class="summary-subtitle">Implikasi Astrofisika</div>
@@ -917,7 +936,9 @@
                         Mereka merumuskan parameter stabilitas $t$, yaitu rasio energi kinetik rotasi teratur ($T_{\text{rot}}$) terhadap nilai absolut energi potensial gravitasi total ($|W|$):
                     </p>
                     <div class="formula-box">
+                        $$
                         t \equiv \frac{T_{\text{rot}}}{|W|} \le 0.14 \pm 0.02
+                        $$
                     </div>
                     <p class="summary-text">
                         Jika $t > 0.14$, piringan dingin tersebut mengalami <strong>instabilitas mode batang kuadrupol ($m=2$)</strong> secara dahsyat hanya dalam 1–2 kali putaran rotasi ($\sim 10^8\text{ tahun}$), merusak struktur spiral piringan menjadi struktur batang yang tebal dan panas.
@@ -928,7 +949,9 @@
                         Agar piringan spiral stabil dan bertahan selama miliaran tahun, nilai penyebut $|W|$ harus diperbesar tanpa menambah energi rotasi $T_{\text{rot}}$. Satu-satunya solusi fisik adalah menanamkan piringan di dalam komponen halo sferis masif yang panas secara kinematik (didominasi dispersi kecepatan acak), dengan massa halo minimal:
                     </p>
                     <div class="formula-box">
+                        $$
                         \frac{M_{\text{halo}}}{M_{\text{disk}}} \ge 1.0 - 2.5
+                        $$
                     </div>
                     <p class="summary-text">
                         Paper ini menjadi argumen teoretis penentu yang meyakinkan para fisikawan teori bahwa halo materi gelap sferis adalah komponen struktural fundamental dari setiap galaksi spiral.
@@ -963,7 +986,9 @@
                         Seluruh 21 galaksi tanpa pengecualian menunjukkan kurva rotasi yang datar pada radius luar. Tidak ditemukan penurunan Keplerian pada galaksi mana pun. Kecepatan maksimum $v_{\text{max}}$ berkorelasi sangat ketat dengan luminositas optik galaksi (pondasi mikroskopis dari relasi Tully-Fisher).
                     </p>
                     <div class="formula-box">
+                        $$
                         L \propto v_{\text{max}}^\alpha \quad (\alpha \approx 3 - 4)
+                        $$
                     </div>
 
                     <div class="summary-subtitle">Dampak Konsensus Ilmiah</div>
@@ -992,25 +1017,27 @@
                 <div class="paper-summary-section">
                     <div class="summary-subtitle">Laboratorium Alami Tabrakan Supersonic Gugus Galaksi</div>
                     <p class="summary-text">
-                        Sistem 1E 0657-558 (*The Bullet Cluster*, $z = 0.296$) merupakan tabrakan dua gugus galaksi berkecepatan tinggi ($\sim 4500\text{ km/s}$) yang teramati tepat melintang di bidang pandang kita. Tabrakan ini memisahkan komponen materi berdasarkan sifat fisisnya:
+                        Sistem 1E 0657-558 (<em>The Bullet Cluster</em>, $z = 0.296$) merupakan tabrakan dua gugus galaksi berkecepatan tinggi ($\sim 4500\text{ km/s}$) yang teramati tepat melintang di bidang pandang kita. Tabrakan ini memisahkan komponen materi berdasarkan sifat fisisnya:
                     </p>
                     <ul class="sub-bullet-list" style="margin-bottom: 12px;">
-                        <li><strong>Galaksi Bintang</strong>: Bersifat nir-tumbukan (*collisionless*), meluncur bebas melewati zona tabrakan.</li>
-                        <li><strong>Plasma Gas Intragugus (ICM)</strong>: Memiliki $\approx 90\%$ massa barionik gugus, terdeteksi dalam sinar-X oleh satelit Chandra. Gas ini mengalami gaya hambat tekanan ram (*ram-pressure drag*) hidrodinamik dan gelombang kejut supersonic (*bow shock*), sehingga tertahan di tengah area tumbukan.</li>
+                        <li><strong>Galaksi Bintang</strong>: Bersifat nir-tumbukan (<em>collisionless</em>), meluncur bebas melewati zona tabrakan.</li>
+                        <li><strong>Plasma Gas Intragugus (ICM)</strong>: Memiliki $\approx 90\%$ massa barionik gugus, terdeteksi dalam sinar-X oleh satelit Chandra. Gas ini mengalami gaya hambat tekanan ram (<em>ram-pressure drag</em>) hidrodinamik dan gelombang kejut supersonic (<em>bow shock</em>), sehingga tertahan di tengah area tumbukan.</li>
                         <li><strong>Materi Gelap</strong>: Komponen masif nir-tumbukan yang hanya berinteraksi via gravitasi.</li>
                     </ul>
 
                     <div class="summary-subtitle">Rekonstruksi Lensa Gravitasi Lemah (Weak Lensing)</div>
                     <p class="summary-text">
-                        Menggunakan distorsi eliptisitas citra galaksi latar belakang (*gravitational shear*) dari teleskop Magellan, Hubble (HST), dan VLT, peta massa permukaan $\kappa(\vec{\theta})$ direkonstruksi secara independen:
+                        Menggunakan distorsi eliptisitas citra galaksi latar belakang (<em>gravitational shear</em>) dari teleskop Magellan, Hubble (HST), dan VLT, peta massa permukaan $\kappa(\vec{\theta})$ direkonstruksi secara independen:
                     </p>
                     <div class="formula-box">
+                        $$
                         \kappa(\vec{\theta}) = \frac{\Sigma(\vec{\theta})}{\Sigma_{\text{crit}}}, \qquad \gamma(\vec{\theta}) \propto \nabla^2 \psi(\vec{\theta})
+                        $$
                     </div>
 
                     <div class="summary-subtitle">Hasil Temuan & Bantahan Mutlak terhadap Gravitasi Modifikasi Murni</div>
                     <p class="summary-text">
-                        Puncak lensa gravitasi (konsentrasi massa total) <strong>terpisah secara spasial sejauh $8\sigma$</strong> dari pusat massa barionik (gas sinar-X), dan justru berada di posisi galaksi nir-tumbukan. Dalam teori gravitasi modifikasi murni (seperti MOND atau TeVeS standar), medan gravitasi wajib berpusat pada lokasi massa barionik terbesar (gas sinar-X). Pemisahan spasial ini membuktikan secara langsung keberadaan massa dominan nir-tumbukan sejati (*dark matter*) yang tidak dapat dijelaskan hanya dengan memodifikasi hukum gravitasi.
+                        Puncak lensa gravitasi (konsentrasi massa total) <strong>terpisah secara spasial sejauh $8\sigma$</strong> dari pusat massa barionik (gas sinar-X), dan justru berada di posisi galaksi nir-tumbukan. Dalam teori gravitasi modifikasi murni (seperti MOND atau TeVeS standar), medan gravitasi wajib berpusat pada lokasi massa barionik terbesar (gas sinar-X). Pemisahan spasial ini membuktikan secara langsung keberadaan massa dominan nir-tumbukan sejati (<em>dark matter</em>) yang tidak dapat dijelaskan hanya dengan memodifikasi hukum gravitasi.
                     </p>
                 </div>
 
@@ -1111,13 +1138,17 @@
                         Untuk sistem berpartikel $N$ nir-tumbukan dalam kesetimbangan dinamik (Zwicky 1933):
                     </p>
                     <div class="formula-box">
+                        $$
                         2\langle K \rangle + \langle U \rangle = 0
+                        $$
                     </div>
                     <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 8px;">
                         Massa virial total sistem dapat diestimasi dari dispersi kecepatan radial garis pandang $\sigma_r$:
                     </p>
                     <div class="formula-box">
+                        $$
                         M_{\text{vir}} = \frac{3 \sigma_r^2 R_V}{G}
+                        $$
                     </div>
                     <p style="font-size: 0.82rem; color: var(--text-muted);">
                         Hasil Zwicky pada Coma Cluster menunjukkan $M_{\text{vir}}$ ratusan kali lebih besar dibanding luminositas bintang total ($\sum M_\odot/L_\odot$).
@@ -1132,16 +1163,20 @@
                         Hasil universal simulasi N-body kosmologi CDM (Navarro, Frenk & White 1996):
                     </p>
                     <div class="formula-box">
+                        $$
                         \rho_{\text{NFW}}(r) = \frac{\rho_0}{\left(\frac{r}{r_s}\right)\left(1 + \frac{r}{r_s}\right)^2}
+                        $$
                     </div>
                     <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 8px;">
                         Profil kecepatan sirkular halo NFW:
                     </p>
                     <div class="formula-box">
+                        $$
                         v_{\text{DM}}^2(r) = v_{200}^2 \frac{1}{x} \frac{\ln(1+cx) - \frac{cx}{1+cx}}{\ln(1+c) - \frac{c}{1+c}}
+                        $$
                     </div>
                     <p style="font-size: 0.82rem; color: var(--text-muted);">
-                        Memiliki anomali *cusp* ($\rho \propto r^{-1}$ ketika $r \to 0$), yang sering bertentangan dengan observasi piringan galaksi kerdil (*core* datar).
+                        Memiliki anomali <em>cusp</em> ($\rho \propto r^{-1}$ ketika $r \to 0$), yang sering bertentangan dengan observasi piringan galaksi kerdil (<em>core</em> datar).
                     </p>
                 </div>
 
@@ -1153,13 +1188,17 @@
                         Korelasi empiris ketat antara percepatan teramati $g_{\text{obs}}$ dan percepatan barionik $g_{\text{bar}}$ (McGaugh et al. 2016):
                     </p>
                     <div class="formula-box">
+                        $$
                         g_{\text{obs}} = \frac{g_{\text{bar}}}{1 - e^{-\sqrt{g_{\text{bar}}/a_0}}}
+                        $$
                     </div>
                     <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 8px;">
                         Dengan skala akselerasi kritis universal Milgrom:
                     </p>
                     <div class="formula-box">
+                        $$
                         a_0 \approx 1.2 \times 10^{-10} \text{ m/s}^2 \sim \frac{c H_0}{6}
+                        $$
                     </div>
                     <p style="font-size: 0.82rem; color: var(--text-muted);">
                         Ketika $g_{\text{bar}} \ll a_0$, dinamika beralih ke rezim MOND dalam $g = \sqrt{a_0 g_{\text{bar}}}$, menghasilkan kurva rotasi datar secara alami tanpa materi gelap.
@@ -1174,10 +1213,14 @@
                         Batasan parameter kosmologi presisi tinggi dari spektrum anisotropi suhu dan polarisasi CMB:
                     </p>
                     <div class="formula-box">
+                        $$
                         \Omega_b h^2 = 0.02237 \pm 0.00015 \quad (\text{Barion})
+                        $$
                     </div>
                     <div class="formula-box">
+                        $$
                         \Omega_c h^2 = 0.1200 \pm 0.0012 \quad (\text{Materi Gelap Dingin})
+                        $$
                     </div>
                     <p style="font-size: 0.82rem; color: var(--text-muted);">
                         Materi gelap mencakup $\approx 84.3\%$ dari total materi di alam semesta, atau $\approx 26.8\%$ dari kerapatan energi kritis total alam semesta ($\Omega_m = 0.315 \pm 0.007$).
@@ -1200,7 +1243,7 @@
                     <div style="background: rgba(15, 23, 42, 0.6); padding: 16px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.06);">
                         <h4 style="color: var(--accent-cyan); margin-bottom: 6px;">LUX-ZEPLIN (LZ) - Sanford Underground Research Facility</h4>
                         <p style="font-size: 0.84rem; color: var(--text-muted);">
-                            Target 7 ton Xenon aktif. Batas atas penampang hamburan spin-independent (SI) WIMP-nukleon terbaru mencapai $\sigma_{\text{SI}} < 2.5 \times 10^{-48}\,\text{cm}^2$ pada massa WIMP $\approx 30\,\text{GeV}/c^2$. Sangat mendekati batas kabut neutrino (*neutrino fog*).
+                            Target 7 ton Xenon aktif. Batas atas penampang hamburan spin-independent (SI) WIMP-nukleon terbaru mencapai $\sigma_{\text{SI}} < 2.5 \times 10^{-48}\,\text{cm}^2$ pada massa WIMP $\approx 30\,\text{GeV}/c^2$. Sangat mendekati batas kabut neutrino (<em>neutrino fog</em>).
                         </p>
                     </div>
                     <div style="background: rgba(15, 23, 42, 0.6); padding: 16px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.06);">
@@ -1300,7 +1343,7 @@
                     <div style="background: rgba(15, 23, 42, 0.6); padding: 18px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.06);">
                         <h4 style="color: var(--accent-emerald); margin-bottom: 6px;">3. Gaia Data Release 3 (ESA)</h4>
                         <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;">
-                            Astrometri presisi tinggi posisi dan kecepatan 6D lebih dari 1 miliar bintang di galaksi Bima Sakti untuk pemetaan aliran pasang surut (*stellar streams*) dan potensial massa halo materi gelap lokal.
+                            Astrometri presisi tinggi posisi dan kecepatan 6D lebih dari 1 miliar bintang di galaksi Bima Sakti untuk pemetaan aliran pasang surut (<em>stellar streams</em>) dan potensial massa halo materi gelap lokal.
                         </p>
                         <a href="https://www.cosmos.esa.int/web/gaia/data-release-3" target="_blank" style="color: var(--accent-emerald); font-size: 0.82rem; text-decoration: none;">🔗 cosmos.esa.int/gaia</a>
                     </div>
@@ -1585,9 +1628,18 @@
             }
         }
 
-        // Initialize Plot on load
+        // Initialize Plot and KaTeX on load
         window.addEventListener('load', () => {
             updatePlot();
+            if (typeof renderMathInElement === 'function') {
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false }
+                    ],
+                    throwOnError: false
+                });
+            }
         });
     </script>
 </body>
